@@ -1,69 +1,75 @@
 # Industrial Terminal Minimalism — Design DNA
 
-Normative identity specification within the scope chosen by the requester/project. The [scope and precedence rules](SKILL.md#scope-and-precedence) take priority over stylistic defaults. MUST indicates a requirement; SHOULD indicates a default with a contextual reason for departure. Tokens provide values, while this document defines their relationships and use. The [rubric](validation/rubric.md) expands the visual review criteria when needed.
+The normative identity, within the scope chosen by the requester or project. [Scope and precedence](SKILL.md#scope-and-precedence) come first. MUST is a requirement; SHOULD is a default that needs a stated reason to depart from. Tokens hold values; this file defines how they are used. [validation/anti-slop.md](validation/anti-slop.md) turns these rules into a pass/fail check.
 
-## Identity and reference interpretation
+## Identity in one paragraph
 
-Primary influences: warm paper system UI, industrial terminal, cassette futurism. Preserve continuous material-like surfaces (warm paper is the default example), strong hierarchy, quiet secondary information, precise alignment, flat selection, and visual restraint. Express these influences through operational clarity, restrained technical language, discrete feedback, and purposefully composed character graphics.
+A calm system interface in one hue chosen for the product (cool paper and graphite ink, a single-colour phosphor screen, or a saturated poster ground), one ink accent, solid ink bars for selection, thin functional rules, square panels and small precise labels. The screen is organised around a medium-sized **object** (an item, device, map, diagram or dataset) with an annotation layer around it, and dense, aligned secondary information. It reads as an instrument, not a landing-page template. Influences: light game system menus, industrial terminals, technical specimen sheets and operational displays. These are relationships to transfer, not screens to copy. See [reference anatomy](references/anatomy.md).
 
-These are aesthetic relationships, not page structures. A marketing narrative, mobile task, desktop workspace, and analytical screen can share this DNA with different information architectures. Do not copy game imagery/icons or reconstruct their inventory/navigation layouts. See [reference analysis](references/visual-reference.md).
+## Palette and themes
 
-## Stable identity versus contextual choices
+Project and brand colours, and an existing design system, come first. Otherwise the [palette guide](references/palette.md#choose-the-family) chooses a family and hue from the product: `paper` for calm tools and documents, `phosphor` for screens watched while something runs, `poster` for launch and marketing pages. The core pair below is the paper family at hue 220, in [light.json](tokens/light.json) and [dark.json](tokens/dark.json); it is one choice, not the default.
 
-| Shared identity | Chosen for the actual product |
-| --- | --- |
-| Project-derived palette in the ITM character (default: warm neutral) and semantic state colors | Region count, content order, navigation and interaction models |
-| Coherent project-selected sans roles plus optional verified technical mono (shipped stacks are defaults) | Type sizes, display prominence, reading measure |
-| Precise alignment, intentional spacing rhythm | Grid tracks, container width, breakpoints, relative proportions |
-| Square/minimally rounded geometry and restrained depth | Density, section spacing, amount/distribution of negative space |
-| Functional rules, meaningful selection and feedback | Cards, tables, imagery, panes, progressive disclosure when justified |
-| Purposeful ASCII and discrete motion vocabulary | Which moments deserve those treatments, including intentional absence |
-
-No universal 12-column grid, master/detail layout, hero, fixed section sequence, or screen title size is prescribed. Alignment can use any suitable grid. Spacing/type scales are implementation resources; they do not choose the composition.
-
-## Palette and surface relationships
-
-Project/brand colours and an existing design system outrank the shipped defaults. Identity is the **colour character and role logic**, not specific hex values. Derive and validate palettes through [the palette owner](references/palette.md). The table below is the **default example palette** shipped in `tokens/`, used only when the project has no colours of its own and no better project-derived palette is chosen.
-
-| Default example role | Light | Dark |
+| Role | Paper (light) | Ink (dark, inverse) |
 | --- | --- | --- |
-| Canvas | `#E9E6DF` | `#151714` |
-| Secondary surface | `#D4D0C6` | `#242722` |
-| Primary text | `#2E3432` | `#DCD6C5` |
-| Warm accent seed | `#99734C` | `#C99A56` |
+| Canvas | `#ECEDED` | `#232527` |
+| Surface | `#F4F5F5` | `#2C2F31` |
+| Text / accent / focus / selected | `#313437` | `#D4D6D8` |
+| Muted | `#66696C` | `#9EA2A5` |
+| Border / divider | `#828588` / `#CDD0D2` | `#787C80` / `#3A3D40` |
+| Error / info | `#9A3B35` / `#3D5866` | `#E8968F` / `#9DB8C6` |
 
-Light is the primary aesthetic reference, not a runtime override. Preserve the project's existing theme controller and supported themes. For a new controller, resolve an explicit user choice (light/dark/system), then the project's configured default when no user choice exists (default: system), then the OS preference in system mode, then light if the preference API is unavailable. An explicit user light/dark choice wins over project defaults and OS changes; system mode follows OS changes. Persist the requester's chosen mode, not each resolved OS colour. A documented project/platform constraint may limit supported themes; do not silently remove an existing user choice. Use one controller across UI, charts/canvas and native resources, with matching native-control colour scheme. Test both supported themes regardless of the initial preference. [Tokens](tokens/README.md) provide values, not a preference controller.
+- MUST keep it monochrome: hierarchy comes from size, weight, position, rules and the ink bar, not from colour. Error and info are the only extra hues, and they always come with words or a shape.
+- MUST keep paper grounds near-neutral and their text graphite rather than pure black. Warm beige or cream grounds need a project reason.
+- MUST generate every palette with the [generator](references/palette.md#generate-a-palette) and state the family, the hue and the product reason in one line. Choosing the core pair out of habit is a failure, like any other unexplained default.
+- Banned in every family: purple-to-blue gradients, "startup purple", black + gold, multi-hue neon, gradient text, decorative glows.
 
-Keep large surfaces neutral or on one restrained tinted ground. Accent establishes emphasis or operational meaning without becoming a default background treatment. Use the validated `accentText`, not an unvalidated accent seed, for contrast-safe functional text. `border` serves necessary boundaries; `divider` is a quieter decorative/grouping rule. Pair `selected` / `onSelected` for bounded inversion and `selectedHover` for its hover state. If widespread inversion would overwhelm the page, use a smaller selected marker with explicit semantics instead of filling every selected region.
+**Theme controller.** Preserve the project's existing controller and supported themes. For a new one: an explicit user choice (light / dark / system) wins, then the project's configured default (default: system), then the OS preference, then light. Persist the user's chosen mode, not each resolved OS colour. Use one controller for UI, charts, canvas and native resources, and test both themes. [Tokens](tokens/README.md) provide values, not a controller.
 
-Project-derived muted semantic colours express error, information or connection states with words/shape. Warning may use the signal accent text; success is normally neutral with explicit words. [Accessibility](references/accessibility.md) owns composed-colour contrast and non-colour meaning requirements.
+## Scale and the focal object
 
-## Typography and cohesion
+- **Product UI** (apps, tools, dashboards, settings): the largest text is at most **2.5× body**. At most one focal number or title per screen.
+- **Marketing and editorial pages:** the largest headline is at most **64 px** at 1440 px width and at most two lines. Larger type is allowed only on a poster-family page, with a stated reason.
+- **The focal element is an object, not a headline:** a product view, item, device, map, diagram, chart of real data or an ASCII subject, at **30–50% of the content width**, with an annotation layer around it (labels, leader lines, coordinates, small readouts).
+- **Secondary information is dense and small:** one or two steps below body, aligned to a shared grid, grouped by rules and alignment rather than boxes.
+- Size tokens stop at `displayLarge` (64 px). There is no larger token, on purpose.
 
-Sans leads display, headings, reading and controls; an optional project-selected verified mono (Departure Mono is a shipped default only) supplies technical/marker roles and justified short instrument displays. Keep equivalent roles coherent. The [typography contract](references/typography.md) owns assignments, user-provided fonts, verification, fallback, scale and synthesis rules; [foundation tokens](tokens/foundation.json) supply defaults.
+## Geometry, rules and grouping
 
-## Geometry, rhythm, and negative space
+| Element | Radius |
+| --- | --- |
+| Panels, sections, tables, rows, selection bars | 0 (`radius.panel`) |
+| Inputs, secondary buttons | 2 px (`radius.control`) |
+| Primary action | 0, solid ink fill |
+| Toggles, knobs, status dots, tags | full (`radius.pill`) |
 
-- Use the 4px spacing family as a starting rhythm. Apply perceptible relationships: tighter within a group, more separation between groups, and larger intervals for major shifts in meaning. Large editorial/marketing spaces are legitimate when they support reading or emphasis. Empty space must have a compositional purpose.
-- Default radius is 0; up to 2px or required native geometry is acceptable. Rules are usually 1 CSS px. Keep optical alignment and device scaling in mind rather than treating raw pixels as cross-platform units.
-- Ordinary UI has no decorative shadows. Use a functional border/backdrop for overlays; retain necessary native presentation conventions.
-- Control geometry and focus tokens support the [accessibility contract](references/accessibility.md); use that owner for target sizes and focus requirements.
-- Cards and borders require grouping/interaction meaning. Follow the [user-requested-card precedence](SKILL.md#scope-and-precedence), including metric cards in a monitoring dashboard; keep comparable values aligned and avoid redundant nested frames. Avoid gratuitous containers added only to decorate metrics or fill a grid. Open regions are an option, not a mandate.
+- The primary action is the only filled control on a screen; secondary controls are outlined or text.
+- Group with space, alignment and a change of surface first. Use a 1 px rule where a boundary carries meaning. A border around every block is banned.
+- Use asymmetry deliberately: unequal columns (7/5, 8/4), unequal block heights where content differs, an annotation column. Twin cards and uniform spacing everywhere are banned.
+- Use the 4 px spacing family: tighter within a group, wider between groups, wider still at a change of meaning. Empty space needs a purpose.
+- No decorative shadows. Overlays use a functional border or backdrop.
 
-## ASCII and technical character
+## Typography
 
-Use ASCII as an expressive medium: authored fields, silhouettes, spatial relationships and product transformations may be substantial visual subjects for artistic, atmospheric, explanatory or functional purposes. Small status companions and separators remain useful; they are not the limit of the vocabulary. See [ASCII art direction and implementation](references/ascii-motion.md). ASCII is not a quota or a required prefix on every section. Use CSS/native rules for long separators; [accessibility](references/accessibility.md) owns decorative-content semantics.
+A reading sans leads headings, body and controls. An optional technical mono (Departure Mono is a shipped default, not a requirement) serves labels, identifiers, readouts and tabular data. At most two families. The [typography contract](references/typography.md) owns roles, loading, fallback and scale; [foundation.json](tokens/foundation.json) holds defaults.
 
-Choose art for its product context and composition; avoid frames around every field, fake command syntax, telemetry presented as real when it is synthetic, and glyph-only or false-affordance actions. Labeled demo data follows [SKILL.md](SKILL.md#scope-and-precedence). The product should feel deliberately engineered without forcing console interaction onto ordinary tasks.
+## Technical character
 
-## Motion identity
+Technical labels are part of the identity: IDs, coordinates, timestamps, units, counts, short status codes. They MUST be consistent and plausible for the product, and synthetic values MUST be labelled as such. Banned: decorative fake codes (`[ SYS_OK ]`, `0x4F…`), fake command prompts on tasks that are not terminals, blinking cursors as decoration, and labels that mean nothing.
 
-Artistic atmosphere, real-data response and interaction feedback are valid when their prominence serves the composition. Selection and its primary indicator change immediately; expressive motion must not suggest stale state. No mandatory animation count or universal duration cap applies. [Motion QA](execution/motion-qa.md) owns cadence defaults, scheduler/lifecycle and temporal evidence; [accessibility](references/accessibility.md) owns pause/reduced-motion requirements.
+**Phosphor family.** Single-colour dark screens (green, amber, cyan, lime, yellow, red) are the choice when the product is an operational display: one hue at several brightness levels, near-black tinted ground, crisp text. Glow is allowed only on artwork and live-data marks, never on UI text. Banned: plain black with green text and nothing else, falling code rain, glitch, RGB split, CRT curvature, scanlines on UI.
 
-The [canonical ASCII decision table](references/ascii-motion.md#renderer-selection-decision-model) approves Halftone/Grey Tiles for all sources and pixel-raster Braille, single-colour amber Amber Glow and multi-colour phosphor Old Monitor for 2D/simple geometric 3D only. It rejects Mono glyph ramp and supersedes glyph-based Monitor; it owns all source exclusions and phosphor/glow parameters. Approved phosphor glow is a bounded artwork exception to ordinary UI restraint, never a general glow treatment. The canonical owner defines its green/warm/cool presets and custom colour parameter.
+## ASCII and motion
 
-## Restrictions and quality boundary
+ASCII is an expressive medium for real subjects: the product's device, map, waveform or data, drawn with deliberate silhouette and density. The engine is the **default focal subject** whenever the product has one; skipping it needs a one-line reason. See [SKILL.md](SKILL.md#ascii-engine-the-default-focal-subject) and the [ASCII art guide](references/ascii-motion.md). Long separators use CSS or native rules, not characters.
 
-Old Monitor may use phosphor green only as a phosphor colour under the canonical artwork contract. Forbidden: a general black/green hacker-terminal identity or neon-green hacker identity; aggressive cyberpunk colors; excessive neon, glow, gradients, shadows or arbitrary effects; heavy CRT distortion; constant glitch/flicker; generic AI-generated SaaS arrangements with excessive cards, badges, decorative icons, or empty sections.
+- MUST: every new screen has at least one animated element tied to the product's subject, data or state.
+- MUST: motion comes from data, state or a replay of real data. Marketing pages and empty or idle states may use a slow loop (an orbit, a replay). On working app UI the subject reacts to state: it turns into view on selection, shows activity while work runs, dims on error and rests when idle.
+- MUST: charts, labels and readouts that move with the art use the same clock (the engine's `onFrame`), so pause and reduced motion stop them together.
+- Motion vocabulary: stepped reveal, scan or draw-in, a state transition tied to a real action, data-reactive motion, a replay of real data. Selection and its indicator change immediately, never behind an animation.
 
-Conventional patterns remain usable when justified by real content and tasks. A credible marketing argument, useful comparison, or efficient desktop workspace should keep its appropriate composition. Technical compliance and surface styling cannot compensate for weak hierarchy, inconsistent type, careless spacing, irrelevant imagery, confusing feedback, or copied generic structure. Review those dimensions explicitly before delivery.
+[Motion QA](execution/motion-qa.md) owns cadence and lifecycle; [accessibility](references/accessibility.md) owns pause and reduced motion.
+
+## Quality boundary
+
+Conventional patterns are fine when real content and tasks justify them. Technical compliance and surface styling cannot compensate for weak hierarchy, inconsistent type, careless spacing, irrelevant imagery or a copied generic structure. Run [anti-slop.md](validation/anti-slop.md) and fix every FAIL before delivery.

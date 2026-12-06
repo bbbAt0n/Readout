@@ -8,8 +8,9 @@
   function create(){const canvas=document.createElement('canvas');canvas.width=720;canvas.height=480;return {canvas,ctx:canvas.getContext('2d'),quant:null,key:''}}
   function draw(image,mode,p,target,state){
     if(!['halftone','tiles'].includes(mode))throw new RangeError('Unknown graphical renderer');
-    const {w,h}=image,cw=8,ch=8,cols=Math.ceil(w/cw),rows=Math.ceil(h/ch);
-    if(state.key!==mode){state.quant=new Int16Array(cols*rows).fill(-1);state.key=mode;}
+    // Cell size is 8 px (the approved satellite value) unless the host sets state.cell (4-12 px, v1.2.0).
+    const {w,h}=image,cw=state.cell||8,ch=cw,cols=Math.ceil(w/cw),rows=Math.ceil(h/ch),key=mode+cw+'x'+cols+'x'+rows;
+    if(state.key!==key){state.quant=new Int16Array(cols*rows).fill(-1);state.key=key;}
     const x=state.ctx;x.fillStyle=p.bg;x.fillRect(0,0,w,h);
     for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
       const i=row*cols+col,px=col*cw,py=row*ch;

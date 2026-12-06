@@ -1,5 +1,7 @@
 # Local Living ASCII examples
 
+**Building a product page?** Start from the [worked examples](../pages/README.md) and the [kits](kits/README.md) (3D sources, QA sheet, mount options). This index covers the original artwork and the engine internals.
+
 ## Artistic references
 
 Start with the [curated collection](curated/README.md) and its [local gallery](curated/index.html): recognizable device assembly, a shaded folded ribbon, directed signal movement and an actual-audio mirrored waveform. Each has an inspected representative poster, a distinct motion purpose and a documented lifecycle. These are examples to reason from, not universal product templates.
@@ -8,7 +10,7 @@ Start with the [curated collection](curated/README.md) and its [local gallery](c
 
 The original [Halftone and Grey Tiles satellite](print-satellite/README.md) adds a small shared Canvas 2D example: non-character dots or six-level tiles, not literal ASCII. Open its `index.html` locally for the approved 30 Hz turntable, pause/restart and reduced/static behavior. Its native Tk Canvas / WinUI custom-surface notes clearly distinguish guidance from tested ports. This supplements the curated character studies without replacing them.
 
-The original [signal map](signal-map/README.md) adds **APPROVED SCOPED pixel-raster Braille, single-colour amber Amber Glow and multi-colour phosphor Old Monitor (default green; green/warm/cool presets and any colour via parameter)** for 2D maps/territory outlines, line graphics, large display type, flat/few-tone graphics and simple geometric 3D (torus, cube, sphere-like primitives). Complex 3D assemblies with fine panels, photos, textured/fine relief and small text are outside scope. Braille draws a Unicode-Braille-style dot lattice graphically; the two phosphor modes use real cached glow and always have a dark screen panel. See the [canonical scopes and parameters](../../references/ascii-motion.md#renderer-selection-decision-model). The satellite stays Halftone/Grey Tiles only. Open the local signal map for its pan/zoom, playback controls, reduced motion, suspension and cleanup; native notes remain untested guidance.
+The original [signal map](signal-map/README.md) adds **APPROVED SCOPED pixel-raster Braille, single-colour amber Amber Glow and multi-colour phosphor Old Monitor (default green; green/warm/cool presets and any colour via parameter)** for 2D maps/territory outlines, line graphics, large display type, flat/few-tone graphics and simple geometric 3D forms of a real product subject. Complex 3D assemblies with fine panels, photos, textured/fine relief and small text are outside scope. Braille draws a Unicode-Braille-style dot lattice graphically; the two phosphor modes use real cached glow on a dark ground and belong on phosphor-family pages. See the [canonical scopes and parameters](../../references/ascii-renderers.md#renderer-selection-decision-model). The satellite stays Halftone/Grey Tiles only. Open the local signal map for its pan/zoom, playback controls, reduced motion, suspension and cleanup; native notes remain untested guidance.
 
 ## Technical implementation tests and adapters
 
@@ -26,7 +28,7 @@ For React/Vue/Svelte, own the surface in a lifecycle/ref rather than creating pe
 
 ## Integrate the engine in 3 steps
 
-The small `mountEngine` adapter wraps the existing global raster APIs without altering them. It exposes an ES-module export and loads only the selected family. It does not reuse page-specific `player.mjs` files or invent player exports. Choose a mode through the [source/mode table](../../references/ascii-motion.md#renderer-selection-decision-model) first.
+The small `mountEngine` adapter wraps the existing global raster APIs without altering them. It exposes an ES-module export and loads only the selected family. It does not reuse page-specific `player.mjs` files or invent player exports. First confirm there is a real product subject and pick the renderer that matches the page palette ([ASCII art guide](../../references/ascii-motion.md)), then check the [source/mode table](../../references/ascii-renderers.md#renderer-selection-decision-model).
 
 1. Copy local files preserving these relative paths beneath `engine/` (no network/CDN):
 
@@ -35,7 +37,7 @@ The small `mountEngine` adapter wraps the existing global raster APIs without al
    | Halftone / Grey Tiles | `mount.mjs`, `print-satellite/sampling.mjs`, `print-satellite/renderers.mjs` |
    | Braille / Amber Glow / Old Monitor | `mount.mjs`, `signal-map/raster.mjs` |
 
-   Optional source example for Halftone/Tiles: copy `print-satellite/source.mjs`, import it before mount, and use `source: ({seconds}) => PrintSource.frame(seconds)`. Keep the [CC0 dedication](LICENSE.txt) with reused material. Serve locally through the existing app/static server; the standalone original example pages also support direct file opening. No font binary or runtime download is needed.
+   Optional source example for Halftone/Tiles: copy `print-satellite/source.mjs`, import it before mount, and use `source: ({seconds}) => PrintSource.frame(seconds)`. Keep the [CC0 dedication](LICENSE.txt) with reused material. Serve locally through the existing app/static server: `mount.mjs` is an ES module, and browsers block modules on `file://`, so a page that mounts the engine must be opened over `http://`. No font binary or runtime download is needed.
 
 2. Add a bounded canvas/container and real pause button. Here the artwork is informative, with a stable caption; for purely decorative art use `aria-hidden="true"` and omit the image role/label. Do not announce animation frames.
 
@@ -53,7 +55,7 @@ The small `mountEngine` adapter wraps the existing global raster APIs without al
 </style>
 ```
 
-3. Populate the source canvas with local art/data, then use this exact module (tested in a full-page integration). The helper accepts a ready local image, GIF, canvas or a procedural `source: ({seconds, width, height}) => sourceCanvas` callback. Source must be same-origin/readable for pixel sampling; wait for image decode first. The helper converts RGB to scalar luminance, keeps a bounded 1600×1000 CSS-pixel raster with a DPR-aware backing canvas (up to 2×), and samples 30 Hz without per-cell DOM. For Halftone/Tiles choose `mode: 'halftone'` / `'tiles'`; for scoped finishes choose `'braille'` / `'amber'` / `'monitor'`. Theme ink uses host semantic roles; Amber is always the fixed approved amber on a dark screen and Old Monitor takes its phosphor parameter, independent of UI palette.
+3. Populate the source canvas with local art/data, then use this exact module (tested in a full-page integration). The helper accepts a ready local image, GIF, canvas or a procedural `source: ({seconds, width, height}) => sourceCanvas` callback. Source must be same-origin/readable for pixel sampling; wait for image decode first. The helper converts RGB to scalar luminance, keeps a bounded 1600×1000 CSS-pixel raster with a DPR-aware backing canvas (up to 2×), and samples 30 Hz without per-cell DOM. For Halftone/Tiles choose `mode: 'halftone'` / `'tiles'`; for scoped finishes choose `'braille'` / `'amber'` / `'monitor'`. Theme ink uses host semantic roles; Amber is always the fixed approved amber and Old Monitor takes its phosphor parameter; both draw on the host's `--itm-color-canvas` when it is dark, otherwise on the core ink ground `#232527`.
 
 ```js
 import {mountEngine} from './engine/mount.mjs';
@@ -84,5 +86,7 @@ const dispose = () => {
 window.addEventListener('pagehide', onExit);
 export {engine, dispose};
 ```
+
+v1.2.0 options: `cell` (4–12 px) sets the Halftone/Tiles cell size for small canvases; `onFrame: ({seconds, reduced}) => …` runs after every frame so charts, labels and readouts move on the art's clock; the canvas is sized to its parent's content box (padding excluded) and capped at `max-width: 100%`; `seek(t)` shows pose `t` even under reduced motion, for QA. Put the canvas in an unpadded wrapper inside a `minmax(0, 1fr)` track. See the [kits](kits/README.md#mount-options).
 
 `engine.redraw()` refreshes changed data immediately; `setOptions({theme, phosphor})` changes presentation. Changing mode/source family means destroy and remount. A static source remains static art: an engine element need not animate. For motion, supply a deterministic frame callback with meaningful poses. The adapter freezes active time on pause/offscreen/hidden, shows zero pose under dynamic reduced motion and destroys observers/listeners/caches on exit. Its `metrics` exposes draws, update, reduced/paused/inView/disposed and scheduler count. Phosphor performance fallback and low-contrast custom colour warnings are exposed via `canvas.dataset.engineFallback` / `phosphorWarning`; show these beside the canvas when those modes are selected. Test the [motion lifecycle](../../execution/motion-qa.md) in the host runtime; browser evidence is not a native port claim.

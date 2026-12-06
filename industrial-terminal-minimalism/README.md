@@ -1,6 +1,6 @@
 # Industrial Terminal Minimalism
 
-Design and build calm, precise interfaces with palettes and fonts chosen for your project, light and dark tokens, responsive layouts and Living ASCII graphics.
+Design and build calm, precise interfaces: cool paper and graphite ink, annotated focal objects instead of oversized headlines, a palette generator, an anti-slop check, responsive layouts and Living ASCII graphics.
 
 Start with [SKILL.md](SKILL.md) and choose a task mode:
 
@@ -11,9 +11,9 @@ Start with [SKILL.md](SKILL.md) and choose a task mode:
 | Full Redesign | Explore three distinct directions, choose one, then implement it. |
 | ASCII Artwork | Create standalone artwork from a source or concept, with motion when requested. |
 
-[STYLE.md](STYLE.md) defines the visual principles. [Palette guidance](references/palette.md) explains how to derive colours from your brand; [typography guidance](references/typography.md) helps you choose fonts freely.
+[STYLE.md](STYLE.md) defines the visual principles. [Palette guidance](references/palette.md) chooses a family and hue for each product and covers the generator and the core Paper / Ink pair; [anti-slop.md](validation/anti-slop.md) is the pass/fail check for every new screen; [typography guidance](references/typography.md) helps you choose fonts freely.
 
-Living ASCII offers Halftone and Grey Tiles for any source, plus Braille, Amber Glow and Old Monitor for maps, outlines, large type, flat graphics and simple 3D. Old Monitor supports green/warm/cool phosphor presets or any colour. See the [renderer selection guide](references/ascii-motion.md#renderer-selection-decision-model) and [three-step integration](examples/living-ascii/README.md#integrate-the-engine-in-3-steps).
+Living ASCII is the default focal subject: the product's own device, place, map or data, often built in 3D and moved by data or state. Start from the [worked examples](examples/pages/README.md) (landing page, desktop app, dashboard) and the [kits](examples/living-ascii/kits/README.md) (3D sources, QA sheet). Halftone and Grey Tiles suit any source and paper pages; Braille, Amber Glow and Old Monitor suit maps, outlines, flat graphics and simple solids, with glow only on phosphor-family pages. See the [ASCII art guide](references/ascii-motion.md) and the [renderer selection guide](references/ascii-renderers.md#renderer-selection-decision-model). Pages that use the engine must be served over `http://`.
 
 ## Canonical ownership
 
@@ -25,15 +25,20 @@ Each topic has one canonical owner. Other files summarize and link; links do not
 | Identity invariants, boundaries and user/project/system theme precedence | [STYLE.md](STYLE.md) |
 | Discovery questions and concise design intent | [Product analysis](reasoning/product-analysis.md) |
 | Composition, three distinct concepts and preview/selection procedure | [Composition](reasoning/composition.md) |
-| Transferable aesthetic references, without copyrighted imagery | [Visual references](references/visual-reference.md) |
-| Palette character, project derivation, three palette directions and worked role mappings | [Palette](references/palette.md) |
+| Transferable aesthetic references, without copyrighted imagery | [Visual references](references/visual-reference.md), [reference anatomy](references/anatomy.md) |
+| Choosing a palette family and hue per product, the generator and the core Paper / Ink pair | [Palette](references/palette.md) |
 | Font roles, user fonts, verification, fallback and synthesis | [Typography](references/typography.md) |
 | Accessibility criteria, semantics, contrast, targets, pause/reduced-motion requirements | [Accessibility](references/accessibility.md) |
-| ASCII art direction, approval/source limits, density, sampling, glow/cadence/hysteresis parameters | [ASCII contract](references/ascii-motion.md) |
+| ASCII subject choice, renderer by size, 3D recipe, art direction and motion rules | [ASCII art guide](references/ascii-motion.md) |
+| Code kits (3D sources, QA sheet) and mount options | [Kits](examples/living-ascii/kits/README.md) |
+| Worked examples per page type | [Worked examples](examples/pages/README.md) |
+| Objective anti-slop measurements | [`scripts/measure.mjs`](scripts/measure.mjs) |
+| Renderer approval/source limits, sampling, glow, cadence and hysteresis parameters | [Renderer appendix](references/ascii-renderers.md) |
 | Architecture, components, state/data preservation and responsive implementation | [Frontend execution](execution/frontend.md) |
 | Rendered inspection, interaction evidence, correction and final evidence record | [Visual QA](execution/visual-qa.md) |
 | General motion cadence, scheduler/lifecycle and temporal-evidence procedure | [Motion QA](execution/motion-qa.md) |
 | Independent acceptance outcomes and compact evaluation scale | [Rubric](validation/rubric.md) |
+| Pass/fail check against generic AI-generated output | [Anti-slop](validation/anti-slop.md) |
 | Token schema, generated resources and validation commands | [Token guide](tokens/README.md); values in [foundation](tokens/foundation.json), [light](tokens/light.json), [dark](tokens/dark.json), [motion](tokens/motion.json) |
 | Original runnable artwork/mechanics and example-specific APIs | [Living ASCII example index](examples/living-ascii/README.md) and the selected example's files |
 | Client-specific installation/discovery/activation | [Adapters](adapters/README.md); guidance in [verification](adapters/verification.md) |
@@ -51,6 +56,7 @@ Run token checks from this folder with Python 3.10+:
 ```sh
 python scripts/tokens.py check
 python scripts/tokens.py validate
+python scripts/test_tokens.py
 ```
 
 See [CHANGELOG.md](CHANGELOG.md) for changes and [NOTICE.md](NOTICE.md) for licenses and font credits.

@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 ALIAS = re.compile(r"^\{([a-zA-Z0-9_.]+)\}$")
 DIMENSION = re.compile(r"^(?:0|\d+(?:\.\d+)?(?:px|rem|em|ch))$")
 
@@ -140,6 +140,170 @@ def validate_palette(path):
     return int(failed)
 
 
+ROLES = ("canvas", "surface", "text", "muted", "accentSeed", "accentText", "border", "divider",
+         "focus", "selected", "onSelected", "selectedHover", "error", "info")
+FAMILIES = ("paper", "phosphor", "poster")
+
+
+def oklch_to_hex(lightness, chroma, hue):
+    """OKLCH -> opaque sRGB hex; chroma is reduced until the colour is in gamut."""
+    def channels(c):
+        a, b = c * math.cos(math.radians(hue)), c * math.sin(math.radians(hue))
+        l_ = lightness + 0.3963377774 * a + 0.2158037573 * b
+        m_ = lightness - 0.1055613458 * a - 0.0638541728 * b
+        s_ = lightness - 0.0894841775 * a - 1.2914855480 * b
+        l3, m3, s3 = l_ ** 3, m_ ** 3, s_ ** 3
+        return (4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3,
+                -1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3,
+                -0.0041960863 * l3 - 0.7034186147 * m3 + 1.7076147010 * s3)
+
+    chroma = max(0.0, chroma)
+    rgb = channels(chroma)
+    while chroma > 0 and not all(-1e-6 <= v <= 1 + 1e-6 for v in rgb):
+        chroma = max(0.0, chroma - 0.002)
+        rgb = channels(chroma)
+    encode = lambda v: 12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055
+    return "#" + "".join(f"{round(min(1, max(0, encode(min(1, max(0, v))))) * 255):02X}" for v in rgb)
+
+
+class _Swatch:
+    def __init__(self, lightness, chroma, hue):
+        self.l, self.c, self.h = lightness, chroma, hue
+
+    @property
+    def hex(self):
+        return oklch_to_hex(self.l, self.c, self.h)
+
+
+def _fit(swatch, backgrounds, target, margin=0.05):
+    """Move lightness only, away from the backgrounds, until every pair meets target."""
+    darken = luminance(backgrounds[0]) > 0.18
+    for _ in range(400):
+        if min(contrast(swatch.hex, bg) for bg in backgrounds) >= target + margin:
+            return swatch.hex
+        swatch.l = min(1.0, max(0.0, swatch.l + (-0.005 if darken else 0.005)))
+    raise ValueError(f"Cannot reach {target}:1 against {', '.join(backgrounds)}")
+
+
+def _paper_light(hue, tint, signal):
+    g = lambda l, c=tint: _Swatch(l, c, hue)
+    canvas, surface = g(0.945).hex, g(0.968, tint * 0.6).hex
+    grounds = [canvas, surface]
+    text = _fit(g(0.33, min(tint * 2, 0.014)), grounds, 4.5)
+    out = {"canvas": canvas, "surface": surface, "text": text,
+           "muted": _fit(g(0.55, tint * 1.5), grounds, 4.5),
+           "border": _fit(g(0.64, tint * 1.5), grounds, 3.0),
+           "divider": g(0.86).hex, "focus": text, "selected": text, "onSelected": surface,
+           "selectedHover": g(0.41, min(tint * 2, 0.014)).hex,
+           "error": _fit(_Swatch(0.50, 0.12, 28), grounds, 4.5),
+           "info": _fit(_Swatch(0.50, 0.05, 230), grounds, 4.5)}
+    if signal is None:
+        out["accentSeed"] = out["accentText"] = text
+    else:
+        out["accentSeed"] = _Swatch(0.64, 0.15, signal).hex
+        out["accentText"] = _fit(_Swatch(0.55, 0.14, signal), grounds, 4.5)
+    return out
+
+
+def _paper_dark(hue, tint, signal):
+    g = lambda l, c=tint: _Swatch(l, c, hue)
+    canvas, surface = g(0.255).hex, g(0.29).hex
+    grounds = [canvas, surface]
+    text = _fit(g(0.88, min(tint * 1.5, 0.01)), grounds, 4.5)
+    out = {"canvas": canvas, "surface": surface, "text": text,
+           "muted": _fit(g(0.70, tint * 1.5), grounds, 4.5),
+           "border": _fit(g(0.55, tint * 1.5), grounds, 3.0),
+           "divider": g(0.36).hex, "focus": text, "selected": text, "onSelected": canvas,
+           "selectedHover": g(0.82, min(tint * 1.5, 0.01)).hex,
+           "error": _fit(_Swatch(0.74, 0.09, 28), grounds, 4.5),
+           "info": _fit(_Swatch(0.76, 0.05, 230), grounds, 4.5)}
+    if signal is None:
+        out["accentSeed"] = out["accentText"] = text
+    else:
+        out["accentSeed"] = _Swatch(0.72, 0.15, signal).hex
+        out["accentText"] = _fit(_Swatch(0.74, 0.14, signal), grounds, 4.5)
+    return out
+
+
+def _phosphor(hue, alert_hue):
+    g = lambda l, c: _Swatch(l, c, hue)
+    canvas, surface = g(0.18, 0.015).hex, g(0.215, 0.02).hex
+    grounds = [canvas, surface]
+    text = _fit(g(0.80, 0.17), grounds, 4.5)
+    return {"canvas": canvas, "surface": surface, "text": text,
+            "muted": _fit(g(0.62, 0.12), grounds, 4.5),
+            "accentSeed": text, "accentText": text,
+            "border": _fit(g(0.48, 0.09), grounds, 3.0),
+            "divider": g(0.30, 0.04).hex, "focus": text, "selected": text, "onSelected": canvas,
+            "selectedHover": g(0.70, 0.15).hex,
+            "error": _fit(_Swatch(0.70, 0.15, alert_hue), grounds, 4.5),
+            "info": _fit(g(0.78, 0.06), grounds, 4.5)}
+
+
+def _poster(hue):
+    canvas, surface = _Swatch(0.90, 0.19, hue).hex, _Swatch(0.95, 0.08, hue).hex
+    grounds = [canvas, surface]
+    ink = lambda l: _Swatch(l, 0.012, hue)
+    text = _fit(ink(0.22), grounds, 4.5)
+    return {"canvas": canvas, "surface": surface, "text": text,
+            "muted": _fit(ink(0.40), grounds, 4.5), "accentSeed": text, "accentText": text,
+            "border": _fit(ink(0.45), grounds, 3.0), "divider": _Swatch(0.72, 0.12, hue).hex,
+            "focus": text, "selected": text, "onSelected": canvas, "selectedHover": ink(0.32).hex,
+            "error": _fit(_Swatch(0.45, 0.15, 28), grounds, 4.5),
+            "info": _fit(_Swatch(0.42, 0.08, 250), grounds, 4.5)}
+
+
+def generate_palette(brief):
+    """Build a palette from a small theme brief; output uses the validate-palette schema."""
+    family = brief.get("family", "paper")
+    if family not in FAMILIES:
+        raise ValueError(f"family must be one of {', '.join(FAMILIES)}")
+    hue = float(brief.get("hue", 220)) % 360
+    if family == "paper":
+        tint = float(brief.get("tint", 0.004))
+        if not 0 <= tint <= 0.03:
+            raise ValueError("paper tint must be between 0 and 0.03 (grounds stay near-neutral)")
+        signal = brief.get("signalHue")
+        signal = None if signal is None else float(signal) % 360
+        result = {"light": _paper_light(hue, tint, signal), "dark": _paper_dark(hue, tint, signal)}
+    elif family == "phosphor":
+        result = {"dark": _phosphor(hue, float(brief.get("alertHue", 25 if not 0 <= hue < 60 else 85)) % 360)}
+    else:
+        result = {"light": _poster(hue)}
+    return {mode: {role: colours[role] for role in ROLES} for mode, colours in result.items()}
+
+
+def palette_css(palette, name):
+    if not re.fullmatch(r"[a-z0-9-]+", name):
+        raise ValueError("palette name must be lowercase letters, digits and hyphens")
+    blocks = []
+    for mode, colours in palette.items():
+        lines = "\n".join(f"  --itm-color-{role}: {colours[role]};" for role in ROLES)
+        blocks.append(f'[data-palette="{name}"][data-theme="{mode}"], [data-palette="{name}"] [data-theme="{mode}"] {{\n'
+                      f"  color-scheme: {mode};\n{lines}\n}}")
+    return "\n\n".join(blocks) + "\n"
+
+
+def generate(brief_path, out=None, css_name=None):
+    brief = json.loads(brief_path.read_text(encoding="utf-8"))
+    palette = generate_palette(brief)
+    text = json.dumps(palette, indent=2) + "\n"
+    if out:
+        out.write_text(text, encoding="utf-8", newline="\n")
+        print("Wrote", out)
+    else:
+        print(text, end="")
+    failed = False
+    for mode, colours in palette.items():
+        for _, fg, bg, ratio, threshold in contrast_pairs(mode, colours.__getitem__):
+            failed |= ratio < threshold
+    if css_name:
+        print(palette_css(palette, css_name), end="")
+    print("FAIL: generated palette contrast" if failed else
+          "PASS: generated palette meets every declared contrast pair", file=sys.stderr)
+    return int(failed)
+
+
 def validate():
     errors, ratios = [], []
     themes = {mode: load(mode) for mode in ("light", "dark")}
@@ -221,14 +385,20 @@ def validate():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("build", "check", "validate", "validate-palette"))
-    parser.add_argument("palette", nargs="?", type=Path)
+    parser.add_argument("command", choices=("build", "check", "validate", "validate-palette", "generate"))
+    parser.add_argument("palette", nargs="?", type=Path,
+                        help="palette JSON (validate-palette) or theme brief JSON (generate)")
+    parser.add_argument("--out", type=Path, help="generate: write the palette JSON here")
+    parser.add_argument("--css", metavar="NAME", help="generate: also print [data-palette=NAME] CSS")
     args = parser.parse_args()
-    if (args.command == "validate-palette") != (args.palette is not None):
-        parser.error("validate-palette requires a palette JSON path; other commands take no path")
+    takes_path = args.command in ("validate-palette", "generate")
+    if takes_path != (args.palette is not None):
+        parser.error("validate-palette and generate require a JSON path; other commands take no path")
     try:
         if args.command == "validate-palette":
             return validate_palette(args.palette)
+        if args.command == "generate":
+            return generate(args.palette, args.out, args.css)
         if args.command == "validate":
             return validate()
         target, expected = ROOT / "tokens" / "generated.css", build_css()

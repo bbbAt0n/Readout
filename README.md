@@ -6,7 +6,7 @@ An agent skill for designing and building calm, precise interfaces with an indus
 
 ## What you get
 
-- **A palette method built around your project and brand.** Start with Paper menu, Research poster or Signal board, then check contrast with `tokens.py validate-palette`. The warm paper/graphite token set is a default starting point, not a requirement. See [palette guidance](industrial-terminal-minimalism/references/palette.md).
+- **One calm core palette plus a generator.** Cool paper and graphite ink, with its exact inverse for dark. When a project needs something else, `tokens.py generate` builds a paper, phosphor (single-colour dark screen) or poster palette in OKLCH and checks contrast automatically. See [palette guidance](industrial-terminal-minimalism/references/palette.md).
 - **Free font choice**, guided by readability, purpose, language coverage, licensing and fallbacks; no imposed font.
 - **Layout checks at 390, 768, 1440, 1920 and 2560 px**, with rules for wide and 2K+ screens.
 - **Living ASCII with five modes:** Halftone and Grey Tiles for any source; Braille, Amber Glow and Old Monitor for maps, outlines, large type, flat graphics and simple 3D. Old Monitor supports green/warm/cool phosphor presets or any colour. [Integrate the engine in three steps](industrial-terminal-minimalism/examples/living-ascii/README.md#integrate-the-engine-in-3-steps).

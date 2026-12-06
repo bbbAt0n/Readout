@@ -11,7 +11,7 @@ Use these as independent review dimensions, not fixed layout formulas or a numer
 | Information density | Is the visible detail suitable for familiarity, frequency, decision complexity, and input mode? | Remove redundant chrome; adjust disclosure/density without shrinking essential text |
 | Visual coherence and restraint | Do color, geometry, imagery, rules, and emphasis belong to one system? Does each decoration earn its place? Do character graphics have an intentional subject, scale and readable poster rather than functioning as tiny compliance stamps? | Reduce competing treatments; unify semantic roles |
 | Interaction feedback quality | Are actions, focus, selection, progress, failure, and recovery perceivable, timely, truthful, and proportional? Are primary indicators synchronized immediately; does expressive motion support its artistic or functional purpose without competing with the task? | Align visuals/text with real state; correct timing and focus behavior |
-| Aesthetic reference fidelity | Are project-derived material surfaces (default: warm neutral), clear hierarchy, precise alignment, flat selection, restrained technical character, and intentional ambient/reactive/interaction motion recognizable? | Restore visual relationships without reproducing a game layout or assets |
+| Aesthetic reference fidelity | Are the cool paper/ink character (or the project's palette), an annotated focal object, clear hierarchy, precise alignment, flat selection, restrained technical character, and intentional ambient/reactive/interaction motion recognizable? | Restore visual relationships without reproducing a game layout or assets |
 | Avoidance of generic AI-generated patterns | Does each region follow actual content/tasks, rather than stock card grids, badge clusters, fake metrics/proof, repeated generic sections, or retro ornament? | Rebuild the relevant content/composition decision from its purpose |
 
 ## Independent acceptance gates
@@ -20,12 +20,13 @@ Use **PASS / NEEDS CORRECTION / NOT CHECKED**, or **NOT APPLICABLE with reason**
 
 | Gate | Acceptance outcome | Procedure / evidence owner |
 | --- | --- | --- |
-| Direction and hierarchy | Approved direction realized; dominant object and stated display/body contrast for substantial work | [Composition](../reasoning/composition.md#three-creative-directions), [rendered QA](../execution/visual-qa.md) |
-| Colour and themes | Project-derived palette in the ITM character (default: warm neutral), semantic meaning and legibility in both supported themes | [Palette derivation](../references/palette.md), [tokens](../tokens/README.md), [accessibility](../references/accessibility.md) |
+| Direction and hierarchy | Approved direction realized; focal object and the STYLE.md scale limits respected | [Composition](../reasoning/composition.md#three-directions-full-redesign-only), [rendered QA](../execution/visual-qa.md) |
+| Colour and themes | Project colours, or a family and hue chosen for the product and generated, with a stated reason; semantic meaning and legibility in both supported themes | [Palette derivation](../references/palette.md), [tokens](../tokens/README.md), [accessibility](../references/accessibility.md) |
 | Responsive | Content priorities, order and operation survive reflow; no page overflow or clipped text | [Frontend contract](../execution/frontend.md#responsive-and-platform-behavior), [rendered QA](../execution/visual-qa.md) |
 | Wide-screen use of space | Whole-page evidence includes 1920 and 2560; at 2560 working/data regions occupy about 90–96% width or document a product reason for a narrower region, prose stays within 60–80ch, and page overflow is zero; no stranded tiny UI or unbalanced empty halves | [Frontend limits](../execution/frontend.md#responsive-and-platform-behavior), [measurements/rendered images](../execution/visual-qa.md) |
 | Controls and states | Main journey and reachable failure/recovery paths work; focus and state are perceivable | [Frontend interactions](../execution/frontend.md#implement-complete-interactions), [accessibility](../references/accessibility.md) |
 | Product and visual quality | Composition serves the task; no material observed hierarchy, cohesion or readability defect remains | Relevant dimensions above, [evidence collection](../execution/visual-qa.md#evidence-record) |
+| Anti-slop | Every item in [anti-slop.md](anti-slop.md) passes on the rendered result | [Anti-slop record](anti-slop.md#record) |
 | Preservation | Existing architecture, data contracts, drafts, behavior and authorized scope retained | [Frontend contract](../execution/frontend.md) and affected project checks |
 
 Build/token success cannot establish rendered quality. Captured but unreviewed output cannot pass critique. Motion may be intentionally absent unless the requester's brief requires it. Use one linked evidence record; do not repeat procedures here.

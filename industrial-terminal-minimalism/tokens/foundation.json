@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "semantic": {
     "space": {
       "4": {
@@ -140,13 +140,17 @@
       }
     },
     "radius": {
-      "default": {
+      "panel": {
         "$type": "dimension",
         "$value": "0"
       },
-      "maximum": {
+      "control": {
         "$type": "dimension",
         "$value": "2px"
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": "999px"
       }
     },
     "control": {
@@ -198,19 +202,15 @@
       },
       "displaySmall": {
         "$type": "dimension",
-        "$value": "2.0625rem"
+        "$value": "2rem"
       },
       "display": {
         "$type": "dimension",
-        "$value": "2.75rem"
+        "$value": "2.5rem"
       },
       "displayLarge": {
         "$type": "dimension",
-        "$value": "4.125rem"
-      },
-      "displayExtra": {
-        "$type": "dimension",
-        "$value": "5.5rem"
+        "$value": "4rem"
       }
     }
   }

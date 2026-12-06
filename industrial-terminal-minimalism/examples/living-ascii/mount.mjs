@@ -1,37 +1,44 @@
 // SPDX-License-Identifier: CC0-1.0
-/* Local integration adapter, original CC0. Approved renderer modules are unchanged. */
-export async function mountEngine({canvas, source, mode='braille', theme, phosphor='green'}) {
+/* Local integration adapter, original CC0. Renderer modules are the approved v1.1 ones; v1.2.0 adds an optional
+   Halftone/Tiles cell size, content-box sizing, an onFrame clock for charts and readouts, and seek under reduced motion. */
+export async function mountEngine({canvas, source, mode='braille', theme, phosphor='green', cell, onFrame}) {
   if (!(canvas instanceof HTMLCanvasElement) || !source) throw new TypeError('canvas and ready source required');
   const print=['halftone','tiles'].includes(mode);
   if (!print&&!['braille','amber','monitor'].includes(mode)) throw new RangeError('Unapproved engine mode');
   if(print){await import('./print-satellite/sampling.mjs');await import('./print-satellite/renderers.mjs');}
   else await import('./signal-map/raster.mjs');
   const renderer=print?window.PrintRenderer:window.SignalRaster, history=renderer.create();
+  // Smaller cells keep 3D sources readable on canvases under ~700 px wide. Default 8 px.
+  if(print&&cell)history.cell=Math.max(4,Math.min(12,Math.round(cell)));
   const input=document.createElement('canvas'),x=input.getContext('2d',{willReadFrequently:true});
   const mq=matchMedia('(prefers-reduced-motion: reduce)'),cleanups=[];
   let paused=false,inView=false,active=true,disposed=false,timer=null,last=0,update=0,draws=0,reduced=mq.matches;
-  let wideHalo=true,frameStart=0,frameCount=0,fallback=false;
+  let wideHalo=true,frameStart=0,frameCount=0,fallback=false,forced=null,seconds=0;
   const presets={green:'#53d878',warm:'#d7c5a4',cool:'#a9bdc7'};
   const on=(node,event,fn)=>{node.addEventListener(event,fn);cleanups.push(()=>node.removeEventListener(event,fn));};
   const eligible=()=>!disposed&&!paused&&!mq.matches&&inView&&active&&!document.hidden;
+  const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
   function palette(){
     const s=getComputedStyle(theme||document.documentElement),read=role=>s.getPropertyValue('--itm-color-'+role).trim();
-    if(mode==='amber')return {bg:'#151714',fg:'#cba163'}; // Fixed approved amber; never host accent.
+    // Phosphor modes draw on the host's own dark ground (Ink theme or phosphor family); otherwise the core ink ground.
+    const host=read('canvas'),screen=/^#[0-9a-f]{6}$/i.test(host)&&lum(host)<.03?host:'#232527';
+    if(mode==='amber')return {bg:screen,fg:'#cba163'}; // Fixed approved amber; never host accent.
     if(mode==='monitor'){
       const value=typeof phosphor==='string'?phosphor.trim().toLowerCase():'';
       let fg=presets[value]||value;
       if(/^#?[0-9a-f]{3}$/i.test(fg))fg='#'+[...fg.replace('#','')].map(c=>c+c).join('');
       if(/^#?[0-9a-f]{6}$/i.test(fg))fg='#'+fg.replace('#','');
       const invalid=!/^#[0-9a-f]{6}$/i.test(fg);if(invalid)fg=presets.green;
-      const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
-      canvas.dataset.phosphorWarning=invalid?'Invalid phosphor colour; using default Green':(lum(fg)+.05)/(lum('#151714')+.05)<3?'Low phosphor contrast; use at least 3:1':'';
-      return {bg:'#151714',fg};
+      canvas.dataset.phosphorWarning=invalid?'Invalid phosphor colour; using default Green':(lum(fg)+.05)/(lum(screen)+.05)<3?'Low phosphor contrast; use at least 3:1':'';
+      return {bg:screen,fg};
     }
     return {bg:read('canvas'),fg:read('text')};
   }
   function render(){
     if(disposed)return;
-    const frame=typeof source==='function'?source({seconds:mq.matches?0:update/30,width:input.width,height:input.height}):source;
+    // One clock for the page: reduced motion shows the 0 s pose; seek() can force a time for QA.
+    seconds=forced!==null?forced:mq.matches?0:update/30;
+    const frame=typeof source==='function'?source({seconds,width:input.width,height:input.height}):source;
     x.fillStyle='#000';x.fillRect(0,0,input.width,input.height);
     const fw=frame.videoWidth||frame.naturalWidth||frame.width,fh=frame.videoHeight||frame.naturalHeight||frame.height;
     const scale=Math.min(input.width/fw,input.height/fh),dw=fw*scale,dh=fh*scale;
@@ -43,6 +50,8 @@ export async function mountEngine({canvas, source, mode='braille', theme, phosph
     if(print)renderer.draw(window.PrintSampling.prepare(input,{brightness:0,contrast:1.1}),mode,palette(),canvas,history);
     else renderer.draw(input,canvas,palette(),mode,update,history);
     draws++;
+    // Charts, labels and readouts that move with the art redraw here, so they share its time, pause and reduced motion.
+    if(onFrame)onFrame({seconds,reduced:mq.matches});
   }
   function halt(){if(timer!==null)cancelAnimationFrame(timer);timer=null;last=frameStart=frameCount=0;}
   function tick(now){
@@ -61,13 +70,17 @@ export async function mountEngine({canvas, source, mode='braille', theme, phosph
   function reset(){update=0;if(print)history.key='';else renderer.reset(history);}
   function resize(){
     if(disposed)return;
-    const w=Math.max(4,Math.floor(Math.min(1600,canvas.parentElement.clientWidth)/4)*4);
+    // Measure the parent's content box. clientWidth includes padding, which made the canvas overflow padded
+    // containers and grow without limit in auto-sized grid/flex tracks. Hosts should still use minmax(0,1fr).
+    const box=canvas.parentElement,cs=getComputedStyle(box);
+    const inner=box.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
+    const w=Math.max(4,Math.floor(Math.min(1600,inner)/4)*4);
     const h=Math.max(4,Math.floor(Math.min(1000,w*2/3)/4)*4);
     const dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1));
     const physicalW=Math.round(w*dpr),physicalH=Math.round(h*dpr);
     if(input.width!==w||input.height!==h||canvas.width!==physicalW||canvas.height!==physicalH){
       input.width=w;input.height=h;canvas.width=physicalW;canvas.height=physicalH;
-      canvas.style.width=w+'px';canvas.style.height=h+'px';
+      canvas.style.width=w+'px';canvas.style.height=h+'px';canvas.style.maxWidth='100%';
       canvas.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
       if(print){history.canvas.width=w;history.canvas.height=h;}
       reset();sync(true);
@@ -87,12 +100,15 @@ export async function mountEngine({canvas, source, mode='braille', theme, phosph
   resize();intersection.observe(canvas);sizing.observe(canvas.parentElement);
   theming.observe(theme||document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
   return {
-    pause(value=true){paused=Boolean(value);sync();},
+    pause(value=true){paused=Boolean(value);if(!paused)forced=null;sync();},
     redraw(){sync(true);},
     setOptions(options={}){if(disposed)return;if(options.phosphor!==undefined)phosphor=options.phosphor;if(options.theme!==undefined)theme=options.theme;sync(true);},
-    seek(seconds,resetHistory=false){if(disposed)return;paused=true;if(resetHistory)reset();update=Math.round(Math.max(0,seconds)*30);sync(true);},
+    // Pauses and shows the pose at `time`, also under reduced motion (QA stepping). pause(false) resumes the live clock.
+    seek(time,resetHistory=false){if(disposed)return;paused=true;if(resetHistory)reset();update=Math.round(Math.max(0,time)*30);forced=update/30;sync(true);},
     setWideHalo(value){wideHalo=Boolean(value);if(!print)history.wideHalo=wideHalo;fallback=!wideHalo;sync(true);},
-    get metrics(){return {mode,draws,update,paused,reduced:mq.matches,inView,disposed,schedulers:timer===null?0:1,fallback};},
+    get metrics(){return {mode,draws,update,seconds,paused,reduced:mq.matches,inView,disposed,schedulers:timer===null?0:1,fallback};},
+    get source(){return source;},
+    canvas,
     destroy
   };
 }

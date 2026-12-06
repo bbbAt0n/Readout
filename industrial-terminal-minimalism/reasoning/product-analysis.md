@@ -27,7 +27,7 @@ A configuration task may keep consequence and recovery close to the action, whil
 
 ## Motion & ASCII Opportunity Assessment
 
-For substantial UI work, follow the [engine consideration and delivery rule](../SKILL.md#consider-the-living-ascii-engine) and consider atmospheric art and functional motion in proportion to the brief. Compare artwork candidates on composition, artistic quality, product relevance, readability and cost within the task's scope and any user-selected design direction. Record the opportunity or a reasoned absence briefly. Only if artwork is selected, read [art direction](../references/ascii-motion.md); only for selected animation read [motion QA](../execution/motion-qa.md). Those owners define artistic and lifecycle decisions. Implement after the applicable direction-choice gate.
+For substantial UI work, apply the [engine rule](../SKILL.md#ascii-engine-the-default-focal-subject): name the product's subject (device, place, vehicle, map, waveform, dataset) and what will move it (data, state or a replay of real data). Each of the three directions should show the subject differently: a different view, renderer or framing. Record "no engine element" only with a reason. Read [art direction](../references/ascii-motion.md) for the subject and [motion QA](../execution/motion-qa.md) for the animation. Implement after the applicable direction-choice gate.
 
 ## Convert intent into checks
 

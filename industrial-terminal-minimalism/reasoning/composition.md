@@ -1,51 +1,62 @@
-# Adaptive composition principles
+# Composition
 
-Read [product analysis](product-analysis.md) first. The [DNA](../STYLE.md) constrains visual identity; it does not choose the information architecture. These are reviewable reasoning principles, not page recipes.
+Read [product analysis](product-analysis.md) first. [STYLE.md](../STYLE.md) fixes the identity and the [scale limits](../STYLE.md#scale-and-the-focal-object); it does not choose the information architecture. [Reference anatomy](../references/anatomy.md) describes the families to draw from.
 
-## Three creative directions
+## Start from the focal object
 
-For **Full Redesign only**, turn discovery into exactly three meaningfully distinct concepts before production implementation. Quick Edit, Visual Restyle and ASCII Artwork do not require this workshop.
+Before any layout, answer in one line each:
 
-**Distinctness contract:** each direction must have a different **primary object** (what dominates the screen: e.g. a large central object/illustration, a giant number/signal block, or an editorial headline with annotated diagram), a different **type scale** (state display and body sizes and their ratio; at least one display must be approximately 4x body size or larger), and a different **density** (one sparse, one medium, one dense). Compare navigation/grouping, graphic treatment, interaction and motion/ASCII as well. Recoloring or rearranging the same panels fails. **Same-screen test:** if swapping two directions' panels produces the other screen, reject both as insufficiently distinct.
+1. **What is the object?** The thing the user inspects or acts on: an item, device, file, route, map, dataset, conversation. Not a slogan.
+2. **What annotates it?** The labels, values, states and coordinates that make it understandable at a glance.
+3. **What is secondary?** Everything else, set small and dense, aligned to the same grid.
 
-**Boldness:** at least one option must be clearly bolder through strong scale contrast, signal color from the [project-derived palette](../references/palette.md) or editorial asymmetry. Keep the identity boundaries: no general black/green hacker-terminal identity (the scoped Old Monitor phosphor colour is allowed by the [canonical contract](../references/ascii-motion.md#canonical-scoped-raster-and-phosphor-contract)), hacker terminal, cyberpunk neon, gratuitous glitch, heavy CRT or generic SaaS cards.
+Then build the screen around that object at 30–50% of content width. If the honest answer to (1) is "a headline", rethink the page: show the product, its output or its data instead.
 
-Keep each proposal brief and concrete:
+## Composition moves
 
-- Give it a memorable name and one-sentence thesis connected to the product's goals.
-- Explain what the requester sees first and next, and why; specify layout, navigation/grouping, density, typography, rhythm, whitespace and emphasis.
-- Describe color through existing semantic/project roles and follow the [three-variant palette rule](../references/palette.md#three-variant-rule): different ground material/temperature and signal logic, each with a project rationale and validated roles; keep at least one close to existing project colours. Preserve supported themes and existing design-system constraints.
-- Identify one or two useful motion/art opportunities, or give a reason for restraint. Distinguish actual-data feedback from ambient illustration.
-- State the main usability or implementation tradeoff for this product, rather than a generic aesthetic label.
+Each direction uses at least two of these, chosen for the content:
 
-**Real content:** preview the **same real screen or interaction** with actual labels and records read-only from available product data, saves or existing labeled sample datasets; identify the source. No lorem ipsum, "sample event" or invented placeholder copy. If real data is genuinely unavailable, say so explicitly, use clearly labeled minimal stand-ins and mark the preview **limited**. This overrides the general synthetic-demo allowance for creative directions.
+- **Asymmetric split:** 7/5 or 8/4 columns; the object in the wide column, annotations or a status column in the narrow one.
+- **Ruled index list:** rows on thin rules, values right-aligned, selection as a solid ink bar.
+- **Spec-sheet table:** label/value pairs with units, dotted or thin leaders.
+- **Annotated object:** leader lines from the object to small labels.
+- **Readout strip:** a row of small label/value readouts along an edge, not cards.
+- **Margin notes:** a narrow column of short notes aligned to what they explain.
+- **Inverted tab row:** the current tab or mode as a solid ink bar.
+- **Data numeral:** one large number that is real data with its unit and source, never decoration.
 
-**Previews:** render each direction as its own full-size page at **1440 px width**, with a full-page rendered image when tools allow. Use the [responsive owner](../execution/frontend.md#responsive-and-platform-behavior) for the additional whole-page probes, including wide-screen coverage. Thumbnail-only comparisons fail; a comparison sheet is optional and secondary. Keep previews isolated and disposable; do not build three complete apps, alter production behavior or require image generation. If rendering is unavailable, give concrete written comparisons and mark visuals **not checked**.
+## Three directions (Full Redesign only)
 
-**Self-review before presentation:** view every rendered preview at full size; check the distinctness contract (including the same-screen test), boldness, real content, hierarchy/focal point and banned looks. Reject and redo weak variants before presenting; briefly state what was checked and any verification limits.
+Produce exactly three meaningfully different concepts before implementation.
 
-**Selection gate:** present A/B/C and stop for the requester's choice, blend or replacement. Exception: if the requester explicitly delegates the choice, choose and record the decision and rationale next to the previews. An explicit earlier choice satisfies the gate; retain it without repeating the workshop. After selection, implement **one** coherent direction, resolving routine layout details within the brief and existing architecture. If material scope changes invalidate the choice, explain the new decision needed.
+**Distinctness contract.** The directions differ in **focal object** (what is inspected), **structure** (which moves and which reading order), and **density** (one sparse, one medium, one dense). They do not differ by headline size: every direction obeys the same [scale limits](../STYLE.md#scale-and-the-focal-object). Recolouring or rearranging the same panels fails. **Same-screen test:** if swapping two directions' panels produces the other one, redo both.
 
-Use the [reference families](../references/visual-reference.md#product-aware-reference-families) as vocabulary for product reasoning, not fixed themes or layouts. Compare options by what they help the requester do and by their costs.
+For each direction give:
+
+- A name and a one-sentence thesis tied to the product's goal.
+- What the user sees first and next, and why; the moves used; density and type roles.
+- The palette: the project's colours, or a family and hue chosen from the [palette table](../references/palette.md#choose-the-family) with a product reason. Across the three directions, use at least two families or clearly different hues unless the project's own colours fix it.
+- One or two motion or ASCII opportunities with a real subject, or a reason for none.
+- The main usability or implementation trade-off.
+
+**Real content.** Preview the same real screen with actual labels and records from available product data or clearly labelled sample datasets; name the source. No lorem ipsum or placeholder copy. If real data is unavailable, say so and mark the preview **limited**.
+
+**Previews.** Render each direction full size at 1440 px, plus 390 px. Thumbnails alone fail. Keep previews disposable; do not build three apps.
+
+**Self-review.** Before presenting, run [anti-slop.md](../validation/anti-slop.md) on each preview and the distinctness contract. Redo failing directions rather than presenting them.
+
+**Selection gate.** Present A/B/C and stop for the requester's choice, blend or replacement, unless they explicitly delegated it; then choose and record why. Implement one direction.
 
 ## Compose from product needs
 
-- **Prioritize by outcome.** Let attention reflect the requester's next decision and the consequence of missing information. A large heading or dominant action must earn that emphasis. Repeated equal boxes are rarely a substitute for hierarchy.
-- **Group by meaning.** Put information together because it is compared, edited, understood, or acted on together. Use proximity, alignment, contrast, and rules before adding containers. A card is appropriate for an independent object or bounded interaction; a data table is appropriate for comparison. Neither is default filler.
-- **Choose a reading/working sequence.** Narrative explanation, comparison, search, direct manipulation, staged entry, and monitoring have different spatial needs. Select navigation and disclosure from actual task transitions and frequency. Do not import a sidebar, hero, or status rail merely because another product uses one.
-- **Use hierarchy at several scales.** Page purpose, region purpose, labels, values, and feedback should remain distinguishable. Typography, placement, rhythm, and contrast work together. Do not make everything uppercase, large, boxed, or amber.
-- **Balance density with comprehension.** Frequent expert work may benefit from compact visible information. Unfamiliar decisions may require explanation and breathing room. Compress redundant chrome before compressing readable content or hit targets.
-- **Make negative space relational.** Use it to distinguish groups, pace reading, or give important content room. Correct accidental dead zones and indiscriminate large padding. A marketing page may need a different rhythm from a keyboard-driven tool.
-- **Use meaningful imagery.** Product visuals, photography, diagrams, and charts can explain real content. Choose their scale and placement for that role. Avoid stock terminal diagrams, decorative machinery, fake charts, or unrelated sci-fi visuals as identity substitutes.
-- **Transform for available space.** Reconsider priority, grouping, navigation, and interaction as space/input changes. Stacking every desktop region in DOM order is not automatically good mobile design. Preserve logical focus/reading order and access to the main task. Determine breakpoints from failure points in real content, not device labels alone.
-- **Maintain visual relationships across products.** Preserve type-role logic, surface relationships, alignment discipline, restrained selection, and feedback character. Different compositions should still read as related products.
-
-Consult the [curated patterns](../patterns/README.md) only when their stated problem applies. Their variations allow contextual expression; they do not assemble into a required page skeleton. [Annotated decisions](../examples/decisions/README.md) show how to justify choices without copying a whole screen.
+- **Prioritise by outcome.** Emphasis follows the user's next decision. Equal-looking elements must actually be peers.
+- **Group by meaning,** using proximity, alignment, rules and a surface change before any container. A card is for an independent object or bounded interaction; a table is for comparison.
+- **Pick a reading or working sequence:** narrative, comparison, search, direct manipulation, staged entry or monitoring each need different space. Do not import a hero, sidebar or KPI row because other products have one.
+- **Balance density with comprehension.** Expert, frequent work can be compact; unfamiliar decisions need explanation. Shrink chrome before content or hit targets.
+- **Negative space is relational:** it separates groups or gives the object room. Remove accidental dead zones.
+- **Transform for space.** At 390 px reconsider priority, grouping and navigation; do not just stack the desktop in DOM order. Keep the focal object and the main task reachable.
+- **Design the states.** Empty, loading and error states are part of the composition, with the same identity and real copy.
 
 ## Questions before implementation
 
-Can a user identify the purpose and next relevant action? Does the dominant content deserve dominance? Are equal-looking elements actually peers? Can the design explain its grouping, typography, density, and empty space? Does the narrow version preserve task priority? Would the underlying organization still make sense without decorative ASCII?
-
-Correct an unconvincing answer through composition/content changes rather than adding retro ornament. Use a contextual type scale and spacing rhythm, then express them as reusable roles in the existing implementation system.
-
-For selected character artwork, use the [canonical artistic contract](../references/ascii-motion.md#recognizable-subject-before-animation-complexity); no ASCII reading is needed when artwork is absent.
+Can the user identify the purpose and next action? Does the focal object deserve its place? Is anything large that should be small? Would the layout still make sense without decorative ASCII? Correct an unconvincing answer by changing composition or content, not by adding ornament.

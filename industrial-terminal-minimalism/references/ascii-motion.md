@@ -1,148 +1,125 @@
-# Living ASCII: art direction and implementation
+# ASCII art guide
 
-Read when designing, implementing or reviewing character or graphical ASCII-family artwork. This is the canonical artistic contract; [motion QA](../execution/motion-qa.md) owns animated lifecycle and temporal evidence. ASCII is a creative visual medium: objects, portraits, authored illustrations, particles, waves, density fields and atmospheric scenes are legitimate. It need not explain a process. Preserve the [project-derived palette character](palette.md) (default: warm neutral) and strong sans hierarchy; a project-selected verified mono supplies a character drawing grid (Departure Mono is a default example only). Do not import a particular product's scene as a universal template.
+Read this when building the focal subject. The steps below are exact on purpose: follow the numbers first, then adjust by eye with the [QA sheet](../examples/living-ascii/kits/README.md#qa-sheet). Working code is in the [kits](../examples/living-ascii/kits/README.md) and the [worked examples](../examples/pages/README.md). The [renderer appendix](ascii-renderers.md) holds sampling, glow and cadence parameters; load it only when tuning a renderer. [Motion QA](../execution/motion-qa.md) owns lifecycle and temporal evidence.
 
-## Recognizable Subject Before Animation Complexity
+## 1. Name the subject
 
-For substantial ASCII artwork, use this sequence before committing to a renderer:
+The engine is the **default** focal subject. Pick the subject from the product:
 
-1. Define the visual subject or intentional abstract artistic concept and its product relevance or atmospheric value. Compare genuinely different ideas; do not count parameter variations as new concepts.
-2. Establish composition, silhouette, character-density hierarchy, contrast, scale, depth and negative space at the intended presentation size.
-3. Generate a representative static frame in the actual font/grid and inspect it in context. A description or rendering algorithm is not a poster.
-4. Evaluate subject recognition without depending on its caption. Could an unfamiliar viewer reasonably identify the object? For abstract work, evaluate visual structure, deliberate rhythm, contrast, depth and composition. Revise a weak poster before adding motion complexity.
-5. Design meaningful key poses, transitions, timing and loop or state resolution. Keep the subject understandable at intermediate poses; avoid edge-on disappearance unless deliberately readable in context.
-6. Implement in the existing stack and inspect actual normal-speed movement at its intended size, including boundaries and state changes.
-7. Correct confusing, weak, generic or insufficiently expressive art and repeat the affected observation. Technical scheduler tests cannot pass artistic acceptance.
-
-Use these checks to **select concepts before implementation**, then repeat against the delivered artwork:
-
-| Artistic check | Selection / acceptance question |
-| --- | --- |
-| Subject clarity | Can the subject be identified from a representative frame or short animation without an explanatory label? |
-| Silhouette quality | Do broad masses survive small size, fallback fonts and intermediate poses? |
-| Character-density hierarchy | Do dark, middle and sparse regions establish form rather than uniformly filling the grid? |
-| Contrast and spatial legibility | Are edges, layers and overlapping regions separable in both themes? |
-| Composition and negative space | Does empty space frame the subject, establish depth or pace the composition? |
-| Motion readability | Can a viewer see direction, transformation or rhythm at normal speed? |
-| Perceptual strength | Is meaningful movement visible during ordinary use at its actual presentation size? |
-| Loop / state resolution | Is the wrap seamless, or does a finite/reactive state intentionally settle? |
-| Relevance / atmosphere | Does this subject serve the product or a clear artistic purpose? |
-| Distinction | Does it have a specific visual idea beyond generic procedural ASCII noise? |
-
-Do not add random particles, brighten everything or stack unrelated effects to repair a weak concept. Reduce ambiguity through silhouette, grouping, scale, density and meaningful movement. Keep platform implementation tests separate from curated artistic references; repeated interference fields and tiny keyframe tests establish mechanics only. See the [four original artistic studies](../examples/living-ascii/curated/README.md).
-
-## Renderer-selection decision model
-
-Choose the representation before finishing. Literal **ASCII text** uses ordinary characters in a measured fixed-pitch grid; **Unicode Braille** uses U+2800 dot cells (2×4 logical dots per glyph), with separate Unicode/font support requirements. **Tile/block graphics** use drawn rectangles; **graphical halftone** uses drawn dots whose area carries tone. Tile/block graphics, graphical halftone and the approved pixel-raster Braille below are non-character renderers, not literal ASCII. The scoped Braille path is a **Unicode-Braille-style dot lattice rendered graphically with drawn dots**, not U+2800 glyphs. A finishing layer changes presentation; it does not repair a weak renderer or subject.
-
-| Decision | Selection consequence |
-| --- | --- |
-| Source type | Authored strings preserve deliberate character silhouettes; local media retains its original timing; procedural geometry provides coherent projection and controlled light. Route photos and textured/curved 3D with fine surface detail to Halftone or Grey Tiles; route 2D maps/territory outlines, line graphics, large display type (>= ~140 px cap height), flat/few-tone graphics and simple geometric 3D (torus, cube, sphere-like primitives) to scoped Braille, Amber Glow or Old Monitor, Halftone or Tiles. Complex 3D assemblies with fine panels belong to Halftone/Grey Tiles. Never substitute a non-redistributable input into redistributed examples. |
-| Purpose | Select subject and prominence for recognition, atmosphere, explanation or actual data; decorative phase must not imply measured activity. |
-| Subject scale | Inspect at the actual displayed size and thumbnail size. Choose Halftone for print-like continuous form; Grey Tiles for broad planar masses and a deliberately quantized silhouette. Reject a method if its fine features disappear. |
-| Glyph/font support | Text requires measured advance, pitch and calibrated density. Unicode additionally requires verified glyphs. The approved graphical paths need no dot/tile drawing font; use native shapes when text support is unreliable. |
-| Frame cadence | Keep source timing and profile real updates. The approved satellite and scoped Braille/phosphor raster use 30 Hz updates; reducing it to held poses changes the approved movement. Do not impose the general 8 fps character-art default on it. |
-| Target platform | Browser: Canvas 2D for the proven paths; `<pre>` for authored text. Native: Tk Canvas or WinUI custom surface for shapes, Label/TextBlock for text. No WebGL2 or browser requirement on desktop. |
-| Complexity budget | Prefer bounded logical surfaces, reusable arrays and one scheduler. Preserve broad masses before detail; if a target cannot afford the approved update rate, offer a static key pose or an honestly identified simpler fallback and revalidate. |
-| Expected detail | Dot area gives fine tonal structure; six-level tiles give chunky tonal grouping without gutters. Typography is a separate art choice, not a synonym for these graphical paths. |
-| Finishing | Begin with plain theme ink on canvas, using the project-derived semantic palette (shipped tokens are defaults only). Add no effect without a visual purpose and fresh inspection. Never use finishing to conceal unstable geometry. |
-
-**Approved v1.1 techniques:** The original [graphical satellite](../examples/living-ascii/print-satellite/README.md) retains Halftone and Grey Tiles only. The original fictional [signal map](../examples/living-ascii/signal-map/README.md) demonstrates the three scoped graphical modes. The [curated character studies](../examples/living-ascii/curated/README.md) remain independent references.
-
-| Mode | Decision | Source scope / presentation |
+| Product | Subject | Source |
 | --- | --- | --- |
-| Halftone | APPROVED | All sources: 2D, simple 3D, complex 3D such as the satellite, textured. Inspect detail at the intended size. |
-| Grey Tiles | APPROVED | All sources: 2D, simple 3D, complex 3D such as the satellite, textured. |
-| Braille (pixel-raster) | APPROVED SCOPED | 2D: maps, territory outlines, line graphics, large display type (>= ~140 px cap height), flat/few-tone graphics; simple geometric 3D: torus, cube, sphere-like primitives. NOT for complex 3D (satellite-like assemblies with fine panels), photos, textured/fine relief, small text. |
-| Amber Glow (Braille lattice + real phosphor glow) | APPROVED SCOPED | Same scope as Braille; single colour amber only; always on a dark screen panel in either UI theme. |
-| Old Monitor (horizontal beam segments, glow, static scanlines) | APPROVED SCOPED, multi-colour phosphor (default green; presets green/warm/cool; any colour via parameter) | Same scope as Braille; always on a dark screen panel. The old glyph-based Old Monitor is superseded/rejected: it inherited Mono silhouette/density defects. |
-| Mono (glyph ramp) | REJECTED | Oblique planes mix `o`, `+`, `:`; antenna/silhouette fragments from underscores, vertical bars and backslashes; thin pale ink reads as generic ASCII and is weakest at thumbnail size. |
+| Hardware, devices, storage, inventory | The device itself, from its real proportions | 3D, [`obj3d.mjs`](../examples/living-ascii/kits/obj3d.mjs) |
+| Places: harbours, buildings, sites, rooms | The place, with the thing the data changes (water level, occupancy, a door) | 3D |
+| Vehicles, satellites, machines | The vehicle or machine | 3D (see the [satellite](../examples/living-ascii/print-satellite/README.md)) |
+| Logistics, travel, field work | The actual map, routes and vehicles | 2D canvas |
+| Audio, voice, media | The waveform or spectrum of real samples | 2D canvas |
+| Data, monitoring | The dataset: a surface, density field, timeline or network | 2D, or a 3D `grid()` surface |
+| Documents, writing | The document's structure turning into its output | 2D canvas |
 
-### Canonical scoped raster and phosphor contract
+**Not subjects:** a lone spinning torus, cube or sphere; random particle fields; "data rain"; noise for its own sake. If nothing fits, write "no engine element: [reason]" and design without it.
 
-This section owns the numeric sampling, motion and finishing parameters; example notes link here. Hex values below are fixed approved renderer parameters derived from the shipped default example, **not mandatory UI palette colours**. Keep this artwork contract unchanged when deriving a project palette.
+## 2. Pick the renderer
 
-- **Raster:** fixed 4 px lattice; Braille/Amber circular cores radius 1.6 px. Local 4x4 pixel-area Rec.709 luminance, fixed 4x4 Bayer phase, continuous edge emphasis `clamp((max-min-.03)/.18)` combined with area tone. Brightness 0, contrast 1.1, density 1.15, threshold .32. Internal grayscale is a scalar signal, not a display palette.
-- **Temporal:** 30 Hz state updates, Schmitt hysteresis +/-0.06, off floor .012, explicit empty clearing and three-update minimum residence. A changed dot survives the following two updates, trading up to 66.7 ms local lag. No whole-pose holds, crossfades or previous-frame glow accumulation. A single eligible animation-frame owner presents at the device display cadence and skips late source poses; pause, reduced motion, hidden/offscreen and disposal stop it.
-- **Amber (single colour amber only, no colour parameter):** token accent #C99A56 mixed 12% toward token ivory #DCD6C5, rounded to #CBA163 (within the 15% limit). Additive near/wide bloom radii **2.3 / 7 px**, alpha **.90 / .70**, at the approved nominal strength; redraw the crisp core last. This is visible two-radius phosphor illumination.
-- **Old Monitor (multi-colour phosphor):** core, near bloom and wide halo all derive from one opaque phosphor colour. Presets: **green (default) #53D878**, **warm white #D7C5A4**, **cool / blue-white #A9BDC7**. Green keeps a P1-style reference hue near #33FF66 with lower peak intensity and saturation, reducing white-green clipping when bloom overlaps. Warm preserves the established finish: approximately 70% token ivory / 30% accent, rounded with +1 R/G adjustment. These are renderer parameters, not new design tokens; UI still uses existing tokens. There is no Old Monitor amber preset: Amber Glow owns the single-colour amber treatment. Same lattice/decisions; **3.8 x 1.6 px horizontal elliptical beam segments**, additive radii **2.7 / 8 px**, alpha **.90 / .70**, core redrawn after bloom. Static black scanlines **1 px every 4 px, alpha .045**; optional vignette no stronger than .045 (omitted in the package example).
-- **Colour interface / legibility:** `?mode=monitor&phosphor=green|warm|cool|RRGGBB` selects a preset or arbitrary opaque hex (URL-encode `#` as `%23` if included); `signalStudy.setOptions({phosphor: '#RRGGBB'})` changes it without resetting phase/history. Three-digit opaque hex is also accepted. An initial `--itm-phosphor: #RRGGBB` on the example root `#study` supplies the colour when no URL parameter is present; JS publishes the resolved value back to that property. URL takes precedence over initial CSS; later JS/UI choices take precedence over both. Preset buttons and a labelled native colour input appear only in Old Monitor. Invalid input falls back to default green with a visible status note. For custom colours target core contrast **>=3:1 against #151714**; lower values warn visibly without blocking. Preset nominal WCAG contrasts are green **9.84:1**, warm **10.66:1**, cool **9.27:1** (opaque core, not antialiased edge/halo). Keep UI labels at 4.5:1 and boundaries/focus at 3:1 in both themes per the token contract.
-- **Presentation/cache:** both phosphors always use token dark canvas **#151714**, including light UI. Pre-render 64x64 transparent glow-dot sprites per geometry/colour; rebuild colour-dependent caches only when colour or geometry changes, never per frame; stamp current active sites additively, then the core. Blur occurs only when constructing these reusable sprites, never per-frame on the full canvas. Glow depends on current dot state only, without clock-driven pulse. Release caches on disposal.
-- **Performance fallback:** after a sustained display-callback window of at least 2 s below ~45 fps, drop the wide halo only and show the fallback in status/metrics; retain near halo, core, sampling and 30 Hz target. `signalStudy.setWideHalo(false)` also allows an explicit fallback; `true` retries full glow. This cannot guarantee performance on every device; measure live display callbacks and actual update cost separately.
-- **Forbidden looks (all modes):** glitch, RGB split, flicker/pulse, rolling bars, curvature, noise, chromatic aberration and trails. phosphor green is allowed only as an Old Monitor phosphor colour; no falling-code rain or falling-code effects. Cool/blue-white Old Monitor is approved. Avoid eye-burning neon and oversaturation as taste guidance; arbitrary valid phosphor hex values remain accepted.
+The engine has five renderers, and each suits a different kind of subject. Choose by the **shape of the subject** and the **page's family**, then set the cell size by width. Do not default to Halftone.
 
-**Scope rationale:** Fine panels/relief are lost on complex assemblies, so the scoped modes remain excluded there. Simple primitives are approved within the table's limits. Zero immediate reversal does not establish retained detail or universal stability. Review records and lab measurements remain outside the package.
-
-### Canonical satellite sampling contract
-
-The [original satellite example](../examples/living-ascii/print-satellite/README.md) uses Halftone/Grey Tiles only. Preserve these values when matching its approved appearance:
-
-- Source/output 720×480, 8×8 cells (90×60); orthographic 12 s turntable and fixed lighting. Contrast 1.1, brightness 0, density 1.15. Key poses 0/3/6/9 s; frontal wing spread about 11.083 s.
-- Quantization retains the previous level inside `step × (0.5 + 0.1)`; 16 dot-area steps or 5 tile intervals. Reset history on restart/renderer change; deterministic capture seeks successive `i/30` poses, resetting only at the start. Dot radius is `8 × 0.485 × sqrt(level/16)`.
-- Fixed 30 Hz updates; late source poses are skipped. Canvas/ink use token endpoints and six tile levels interpolate between them. These are tone samples, not new palette primitives.
-- Its perceptual comparison uses 0/3/6/9 s at actual size: coherent silhouette/orientation change and at least 1% whole-frame pixels changing by more than 40 grayscale levels between adjacent key poses. This subject-specific bar supplements visual inspection, not a universal threshold for other artwork.
-
-## Meaningful poses and temporal coherence
-
-Keep **Recognizable Subject Before Animation Complexity**. Select a readable poster, then author key poses that show a meaningful change in orientation, structure, direction or state. Inspect intermediate poses and the wrap; a full turn can include a narrow edge-on silhouette without losing the subject throughout the cycle.
-
-Set a measurable, subject-specific perceptual bar before implementation; the [satellite contract](#canonical-satellite-sampling-contract) supplies one example. Record consecutive-frame change too; a high change percentage alone may be noise. Verify at actual size and normal speed.
-
-**Random shimmer is not animation.** Stable regions should stay stable; avoid A→B→A pixel reversals, random symbol switching and surfaces that re-seat every frame. Use deterministic sampling, consistent quantization and bounded hysteresis near thresholds without smearing useful motion. Measure decoded flip-back at the renderer's real cadence using the [temporal QA gate](../execution/motion-qa.md#decoded-temporal-coherence-gate), rather than diluting results with duplicated frames. Perceptible movement and temporal coherence are separate gates.
-
-## Build form with characters
-
-- **Density and shading:** calibrate a short ramp in the actual font using the [font-density tool](#font-density-calibration). Its visual darkness is font-dependent. Map a continuous luminance/field to discrete levels; preserve broad masses before adding texture. Avoid changing the whole field between light/dark every frame.
-- **Grid and pitch:** cells are rectangles. Measure advance and line pitch once; correct aspect ratio in geometry before projection. Reserve fixed bounds, disable ligatures/synthesis and avoid wide/combining glyphs unless deliberately measured. Reduce detail/cell count on small windows before shrinking glyphs excessively.
-- **Silhouette/depth:** establish a legible poster and negative space. Sample surfaces/edges, rotate in model space, project with an orthographic or bounded perspective transform, and use a reusable depth buffer for overlapping surfaces. Sparse rear edges and denser lit planes can suggest depth without color gradients.
-- **Waves/noise/particles:** combine low-frequency periodic fields; use seeded deterministic noise, coherent motion and bounded particle counts/lifetimes. Tie wrap/reset paths to the composition. Random glyph replacement is usually flicker, not rich motion. Noise may supply texture without becoming the subject.
-- **Authored frames:** store equal-sized local strings or compact key poses. Hold frames deliberately; interpolate geometry/density rather than raw character codes. Validate interpolation and discrete symbol thresholds at native scale.
-- **Seamless loops:** compute phase from active elapsed time modulo a cycle. Use periodic functions/integer harmonics and wrapped particle paths; check the last-to-first transition. Do not duplicate the endpoint as an extra held frame. Audio/actual transfer data is not expected to repeat; inspect its state transitions instead.
-- **Composition:** place detailed masses against deliberate empty space; control contrast, scale and prominence beside copy/actions. One dominant scene is a useful starting judgment, not a universal layout/count rule. Captions and real controls remain separate semantic UI.
-
-## Three local strategies
-
-| Strategy | Best fit | Contract |
+| Subject shape | Paper or poster page | Phosphor page |
 | --- | --- | --- |
-| Authored | Precise silhouettes, character animation, deliberate pose sequencing | Local equal-bounds frames, meaningful poster, time-based frame selection; finite or looping |
-| Procedural | Rotation, waves, particles, fields and interactive spatial art | Ordinary local math, seeded inputs, bounded grid/buffers, deterministic cycle |
-| Actual-data-reactive | Audio, known byte progress, real state topology | Read actual data; separate measured values from decorative phase; stop motion when the relevant activity stops |
+| **Machine of several boxy or cylindrical parts:** body, lid, panel, cable (kiln, server, battery bank, cabinet, controller) | **Grey Tiles**: chunky tonal blocks that keep flat faces flat and separate the parts | **Old Monitor**, or Grey Tiles in the page's hue |
+| **One thin, single-part device:** a drive, a phone lying flat, a card | **Braille**: few faces to shade, so dots outlining the edges read better than tiles (Tiles turns it into one grey plate) | **Old Monitor** |
+| **Curved or detailed assembly:** many parts, round forms (mast, boat, satellite, vehicle, building, terrain) | **Halftone**: dot size gives continuous form | **Halftone** in the page's hue |
+| **Map, network, route, outline, flat 2D diagram** | **Braille**: fine dots for lines and points | **Old Monitor**; **Amber Glow** when the hue is amber (60–90) |
+| **Waveform, spectrum, density field, data surface** | **Braille** for lines, Halftone for filled surfaces | **Old Monitor** |
 
-For a center-aligned musical waveform, mirrored vertical peak-envelope bars often match the visual target better than a connected signed trace. Read actual time-domain samples; compute per-window absolute peaks/RMS, normalize with a bounded noise floor and slowly adapting ceiling, and apply fast attack/slower release. Use short spatial smoothing only when it preserves strong variation. Maintain substantial quiet-to-energetic dynamic range; do not normalize each frame independently to full height. Signed averaging can cancel opposing waveform lobes. Silence must clear to a flat axis, never receive a minimum animated height; missing samples mean unavailable. Reset smoothing on track changes and adapt column/row counts to available space. Evaluate several passages and real silence at normal playback speed. Frequency-band analysis is another valid choice when its measured spectral distribution suits the reference. State the chosen analysis window, gain behavior and smoothing; a decorative waveform is not a calibrated level meter.
+Cell size for Halftone and Grey Tiles, by canvas width at 1440 px: 8 px (default) at 700 px and wider, `cell: 5` for 500–700 px, `cell: 4` below 500 px. Below 500 px a boxy machine or a 2D subject may switch to Braille.
 
-A clearly labeled simulation may animate an identified route without implying measured traffic; apply the [data-truth contract](../SKILL.md#scope-and-precedence). Keep visual pause separate from actual work through the [motion owner](../execution/motion-qa.md).
+- Halftone, Grey Tiles and Braille draw in the page's text colour on its canvas colour. On a phosphor page they come out in the family's hue with no extra setting.
+- Old Monitor: pass the page's text colour as `phosphor` (for example `getComputedStyle(document.documentElement).getPropertyValue('--itm-color-text').trim()`). Amber Glow has one fixed amber, so it fits only amber pages.
+- Glow renderers (Amber Glow, Old Monitor) only on phosphor pages, on the page's own dark ground. Never a black glowing panel inside a paper or poster page.
+- Braille, Amber Glow and Old Monitor are not for complex assemblies, photos or fine texture: those are Halftone. See the [renderer selection model](ascii-renderers.md#renderer-selection-decision-model).
+- Write one line: `Renderer: <mode>, cell <n>, because <subject shape> on a <family> page.` If you picked Halftone for a boxy machine or a map, check the table again.
 
-## Rendering and ownership
+## Build a 3D source
 
-Use one `<pre>`/text node, Canvas surface, WinUI TextBlock/custom drawing surface, Tk Label/Canvas text item or the platform equivalent. No per-glyph components, external animation packages, remote assets, CDN, API, editor, cloud or MCP runtime dependency. Integration is [three local steps](../examples/living-ascii/README.md#integrate-the-engine-in-3-steps); examples are optional; the existing finite [sequence helper](../examples/primitives/character-sequence.mjs) remains available for finite interactions.
+Use [`obj3d.mjs`](../examples/living-ascii/kits/obj3d.mjs): `box`, `cylinder`, `extrude`, `grid`, `strip`, `translate`, `rotateY`, `rotateZ`, `setTone`, `render`. The engine reads luminance: on a paper page, brighter faces get more ink.
 
-Reuse geometry, data arrays and depth buffers; avoid per-cell DOM/layout reads and unbounded frame histories. Apply the [motion scheduler and profiling contract](../execution/motion-qa.md) when animated. Resize/theme changes render immediately without resetting application work.
+1. **Model in real units** (metres or millimetres) from the product's real proportions. Build static parts once, outside the frame function.
+2. **Tones** (the `tone` argument, 0–1):
 
-## Accessibility and font strategy
+   | Part | Tone |
+   | --- | --- |
+   | The subject's main surfaces | 0.85–1.0 |
+   | Small bright details: LEDs, scale marks, lamps | 1.0, tag `'emit'` (unlit) |
+   | Context: walls, quays, desks, stands | 0.45–0.6 |
+   | Dark details: windows, recesses, boards | 0.1–0.15 |
+   | Ground, water, terrain (`grid`, tag `'soft'`) | 0.15–0.3 |
 
-Apply the [accessibility owner](accessibility.md) for decorative/informative equivalents and controls; use [motion QA](../execution/motion-qa.md) for scheduling and preference lifecycle.
+   **Grey Tiles** has six tone levels, so a large face at 0.85–1.0 can fill as one solid block. If the QA sheet shows a face as a solid slab, scale the subject's tones down: `setTone(parts, t => t * 0.7)`. Faces then land on different tile levels and the form shows.
 
-The examples contain no font binary. Follow [font verification and fallback](typography.md#verify-the-face-then-verify-the-fallback), measure cell pitch and preserve a readable poster in each supported face. No runtime font download.
+3. **Camera** (`render(ctx, faces, cam, opts)`, source canvas 720 × 480):
+   - Look at the subject's **broad side**. A boat broadside, a device from the front-right with the top visible, a building face-on. Never bow-on or edge-on: it reads as a slab.
+   - `pitch: -0.25` to `-0.45` (looking slightly down), `cx: 360`, `cy: 240–250`, `focal: 560`.
+   - Set `dist` so the objects fill **at least 60% of the frame**. Empty ground or water at a mid tone becomes a flat dot field.
+   - Orbit: `yaw = base + 0.28 * Math.sin(seconds * 2 * Math.PI / 24)` (±0.28 rad over 24 s) on marketing pages; no orbit on app UI, where the subject moves only with state.
+   - If the data moves the subject up or down (a tide, a lift), let the camera target follow at about 60% of that movement so it stays in frame.
+4. **Seams:** `seam: 6` (black outlines, in source px) at 720 px. A seam must stay at least one engine cell wide after scaling to the canvas. Thinner seams vanish and touching faces merge.
+5. **Lighting:** the defaults (`ambient: 0.14`, `gamma: 1`) suit scenes. For a single device use `ambient: 0.1, gamma: 1.8` so the top face reads darkest and the sides lighter.
+6. **Motion from data:** in `scene({seconds})`, move only what the data moves (the water level, a progress stream, an LED blink while running). Use `setTone(parts, t => t * 0.34)` to dim on error.
+7. **Check the engine output, not only the source.** Run the [QA sheet](../examples/living-ascii/kits/README.md#qa-sheet). Ink should be roughly 10–60% of the frame; adjacent poses should change at least 1% (or "small motion only" when just an LED or a few small parts move).
 
-## Font density calibration
+## 2D sources
 
-Open [font-probe.html](../scripts/font-probe.html) locally in a browser. It probes explicit local sources for the default-example Departure Mono, Consolas, Courier New, Menlo, SFMono-Regular and Liberation Mono; it never treats a generic fallback as that named font. You can enter another installed family. Unavailable/blocked faces have no fabricated measurements.
+Draw on a black canvas with flat tones: background black, context (coast, roads, grid) 50–110, data (routes, series) 140–200, the moving or selected thing 255 with a black halo 3–4 px wide. No textures and no gradients. Labels are HTML over the canvas, not drawn into it.
 
-The tool produces a per-font table of cell advance, pitch, a sparse-to-dense ramp and each glyph's ink coverage (% of the cell). Choose the actual artwork's size/pitch and rerun after a font change. It rasterizes regular ASCII into a transparent cell and sums alpha coverage, normalized by the same cell area for each glyph in that font. This is a reproducible geometric starting point, not a universal perceptual brightness ranking: antialiasing, weight, theme and renderer matter. Inspect the sorted ramp and representative poster in both themes before acceptance. Compare coverage within the measured font/settings; avoid copying numbers between platforms as constants.
+## Motion: what moves and when
 
-Example measured table: Windows in-app Chromium browser, 2026-10-29, regular 16 px, line pitch 20 px, device pixel ratio 1. Values are alpha-weighted ink coverage (%); an em dash means the explicit local source was unavailable/blocked, not that it has zero density. No font binaries are bundled.
+| Surface | Allowed motion |
+| --- | --- |
+| Marketing / editorial | A slow replay of real data (for example 2 h of tide per second) or a slow orbit. Provide a pause button. |
+| App UI, idle | Still. The subject rests in its normal pose. |
+| App UI, on selection | The subject turns or slides into view once (about 0.9 s, ease-out). |
+| App UI, while working | Activity tied to the work: blocks streaming into a drive, an LED blinking at 4 Hz, a vehicle moving. Stops when the work stops. |
+| App UI, on error | The subject dims (tone × 0.34) and shows the cause (a cable pulled out, a feed marked lost). |
+| Live data | Follows the data; freezes when the data stops, and the page says so. |
 
-| Local source | Cell advance (px) | `.` | `+` | `#` | `@` |
-| --- | --- | --- | --- | --- | --- |
-| Consolas | 8.80 | 3.21 | 11.28 | 24.94 | 36.34 |
-| Courier New | 9.60 | 2.93 | 9.39 | 20.58 | 20.25 |
-| Departure Mono | — | — | — | — | — |
-| Menlo | — | — | — | — | — |
-| SFMono-Regular | — | — | — | — | — |
-| Liberation Mono | — | — | — | — | — |
+Selection and its indicator change immediately, never behind an animation.
 
-The `#`/`@` order already differs between these two measured faces. Use the tool's complete sorted ramp for your actual font rather than assuming a universal character order. Unmeasured rows require calibration in an environment that can load those faces.
+### Everything moves on one clock
 
-## Reference boundary
+A chart, label or readout that describes the art must move with it. Pass `onFrame` to `mountEngine`; it runs after every engine frame with `{seconds, reduced}`:
 
-Use transferable principles: cell discipline, composition and sequencing. This skill supplies original code and scenes without relying on an external editor, exports, APIs or services.
+```js
+const engine = await mountEngine({canvas, source: scene, mode: 'tiles', cell: 5, onFrame: drawChart}); // mode and cell from the renderer table
+function drawChart({seconds}) {
+  const t = replayTime(seconds);   // the same mapping the scene uses
+  // move the playhead, AND redraw what it describes:
+  // the traced part of the curve, the fill under it, the level tag on the axis,
+  // markers it has passed (a ring that expands and fades), and every readout ("height now", "next high").
+}
+```
+
+Pause, offscreen and reduced motion then stop the art and the chart together. Under reduced motion both show the 0 s pose. Moving only a playhead dot while the rest stays frozen fails the [anti-slop Motion check](../validation/anti-slop.md#6-motion).
+
+## Recognizable subject before animation complexity
+
+1. Name the subject and why it belongs in this product.
+2. Make one static frame at the real size, in the real renderer, in both themes.
+3. Check it without its caption: can someone unfamiliar recognise the subject? Is there a clear silhouette, a density hierarchy (dark, middle, sparse) and deliberate empty space around it?
+4. Revise a weak poster before adding any motion.
+5. Then add motion from the table above.
+6. Inspect real movement at normal speed and actual size; fix what looks confusing or generic.
+
+| Check | Fails when |
+| --- | --- |
+| Subject clarity | The subject cannot be identified from a frame without its caption. |
+| Silhouette | Broad shapes break up at small size. |
+| Density | The grid is evenly filled instead of shaped into form. |
+| Relevance | The subject could belong to any product. |
+| Stability | Regions that should be still flicker or re-seat between frames. |
+
+## Banned looks
+
+Glitch, RGB split, flicker, rolling bars, CRT curvature, noise overlays, chromatic aberration, trails, falling code. Scanlines only inside an Old Monitor artwork, never on UI. ASCII box frames around ordinary blocks, and ASCII used as separators, are banned as decoration.
+
+## Accessibility
+
+Decorative art is `aria-hidden`; informative art gets a stable label and caption, never frame-by-frame announcements. Provide pause for anything that moves longer than five seconds. See [accessibility](accessibility.md).

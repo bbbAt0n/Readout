@@ -6,7 +6,7 @@ These are **graphical renderers, not literal ASCII**. Halftone maps tone to circ
 
 ## Rendering contract
 
-- The [canonical satellite sampling contract](../../../references/ascii-motion.md#canonical-satellite-sampling-contract) owns sampling, timing, quantization hysteresis, colour interpolation and key-pose thresholds. CSS fits the complete logical artwork into narrow windows; no WebGL is used.
+- The [canonical satellite sampling contract](../../../references/ascii-renderers.md#canonical-satellite-sampling-contract) owns sampling, timing, quantization hysteresis, colour interpolation and key-pose thresholds. CSS fits the complete logical artwork into narrow windows; no WebGL is used.
 - One timeout owns playback. Pause preserves the pose; hidden/offscreen/page suspension cancels scheduling. Dynamic reduced motion shows the static zero pose. Restart works while paused/reduced. See [motion lifecycle QA](../../../execution/motion-qa.md) for verification.
 - Call `printStudy.destroy()` when a host route unmounts. It cancels the timeout, disconnects the observer and removes all event handlers. Page exit does this automatically; persisted page-cache entries suspend/resume instead. `printStudy.metrics` and paused `seek(seconds, resetHistory)` support local inspection without a second clock.
 

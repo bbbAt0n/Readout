@@ -2,7 +2,7 @@
 
 **Problem:** A relationship or transformation is easier to understand by seeing it, while a conventional rendered image or photograph does not communicate the intended abstraction.
 
-**Why it belongs:** An intentionally composed field of characters supplies industrial/terminal character through form and material rather than decorative labels. Project-derived material surfaces (default: warm neutral), limited tones, deliberate scale and bounded motion keep it within the shared identity.
+**Why it belongs:** An intentionally composed field of characters supplies industrial/terminal character through form and material rather than decorative labels. The page's own palette (core: cool paper and graphite ink), limited tones, deliberate scale and bounded motion keep it within the shared identity.
 
 **Use when:** A product-specific sequence, silhouette, spatial relationship or actual operation deserves a visual explanation. Decide the subject from content and the requester's next question. A static composition may be sufficient; movement should expose a change worth seeing.
 

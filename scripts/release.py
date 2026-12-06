@@ -40,9 +40,9 @@ def files():
         if not path.is_file():
             continue
         rel = path.relative_to(SKILL)
-        # The canonical rubric is the sole distributable validation resource.
+        # The rubric and anti-slop check are the only distributable validation resources.
         blocked = BLOCKED.intersection(rel.parts)
-        if (blocked and rel.as_posix() != "validation/rubric.md") or (path.name != "LICENSE" and path.suffix not in SUFFIXES):
+        if (blocked and rel.as_posix() not in ("validation/rubric.md", "validation/anti-slop.md")) or (path.name != "LICENSE" and path.suffix not in SUFFIXES):
             raise ValueError(f"Unexpected package file: {rel}")
         result.append(rel.as_posix())
     return sorted(result)
@@ -166,15 +166,22 @@ def check():
             assert result.returncode == 0, result.stdout + result.stderr
             print(result.stdout.strip())
             checks.append("tokens " + action)
-        for palette in sorted((SKILL / "tokens/examples").glob("palette-*.json")):
-            result = subprocess.run([sys.executable, str(SKILL / "scripts/tokens.py"),
-                                     "validate-palette", str(palette)],
-                                    capture_output=True, text=True, env=env, timeout=30)
-            assert result.returncode == 0, result.stdout + result.stderr
-            print(result.stdout.strip())
-            checks.append("custom palette " + palette.stem)
-        assert len(list((SKILL / "tokens/examples").glob("palette-*.json"))) >= 3
-        valid = json.loads((SKILL / "tokens/examples/palette-research.json").read_text(encoding="utf-8"))
+        result = subprocess.run([sys.executable, str(SKILL / "scripts/test_tokens.py")],
+                                capture_output=True, text=True, env=env, timeout=60)
+        assert result.returncode == 0, result.stdout + result.stderr
+        checks.append("token unit tests")
+        for brief in ({"family": "paper"}, {"family": "paper", "hue": 60, "tint": 0.012, "signalHue": 25},
+                      {"family": "phosphor", "hue": 145}, {"family": "phosphor", "hue": 75},
+                      {"family": "poster", "hue": 115}):
+            label = "-".join(str(v) for v in brief.values())
+            brief_path, palette = temporary / f"brief-{label}.json", temporary / f"palette-{label}.json"
+            brief_path.write_text(json.dumps(brief), encoding="utf-8")
+            for args in (("generate", str(brief_path), "--out", str(palette)), ("validate-palette", str(palette))):
+                result = subprocess.run([sys.executable, str(SKILL / "scripts/tokens.py"), *args],
+                                        capture_output=True, text=True, env=env, timeout=30)
+                assert result.returncode == 0, result.stdout + result.stderr
+            checks.append("generated palette " + label)
+        valid = json.loads((temporary / "palette-paper.json").read_text(encoding="utf-8"))
         for case in ("low-contrast", "missing-role", "invalid-hex", "unknown-theme", "empty"):
             candidate = json.loads(json.dumps(valid))
             if case == "low-contrast":

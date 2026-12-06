@@ -1,59 +1,51 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "mode": "dark",
   "primitive": {
     "color": {
       "paper": {
         "$type": "color",
-        "$value": "#151714"
+        "$value": "#232527"
       },
-      "recess": {
+      "sheet": {
         "$type": "color",
-        "$value": "#242722"
+        "$value": "#2C2F31"
       },
       "ink": {
         "$type": "color",
-        "$value": "#DCD6C5"
+        "$value": "#D4D6D8"
       },
       "secondaryInk": {
         "$type": "color",
-        "$value": "#ABA999"
-      },
-      "amber": {
-        "$type": "color",
-        "$value": "#C99A56"
-      },
-      "functionalAmber": {
-        "$type": "color",
-        "$value": "#C99A56"
+        "$value": "#9EA2A5"
       },
       "edge": {
         "$type": "color",
-        "$value": "#7C8074"
+        "$value": "#787C80"
       },
       "rule": {
         "$type": "color",
-        "$value": "#4D5147"
+        "$value": "#3A3D40"
       },
       "selection": {
         "$type": "color",
-        "$value": "#DCD6C5"
+        "$value": "#D4D6D8"
       },
       "selectionInk": {
         "$type": "color",
-        "$value": "#151714"
+        "$value": "#232527"
       },
       "selectionHover": {
         "$type": "color",
-        "$value": "#C6C0AE"
+        "$value": "#C2C5C7"
       },
       "red": {
         "$type": "color",
-        "$value": "#E29C8F"
+        "$value": "#E8968F"
       },
       "blue": {
         "$type": "color",
-        "$value": "#99B8CC"
+        "$value": "#9DB8C6"
       }
     }
   },
@@ -65,7 +57,7 @@
       },
       "surface": {
         "$type": "color",
-        "$value": "{primitive.color.recess}"
+        "$value": "{primitive.color.sheet}"
       },
       "text": {
         "$type": "color",
@@ -77,11 +69,11 @@
       },
       "accentSeed": {
         "$type": "color",
-        "$value": "{primitive.color.amber}"
+        "$value": "{primitive.color.ink}"
       },
       "accentText": {
         "$type": "color",
-        "$value": "{primitive.color.functionalAmber}"
+        "$value": "{primitive.color.ink}"
       },
       "border": {
         "$type": "color",
@@ -113,7 +105,7 @@
       },
       "focus": {
         "$type": "color",
-        "$value": "{primitive.color.functionalAmber}"
+        "$value": "{primitive.color.ink}"
       }
     }
   },

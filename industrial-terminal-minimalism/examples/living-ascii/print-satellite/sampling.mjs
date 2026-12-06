@@ -3,9 +3,11 @@
 (() => {
   'use strict';
   const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-  const integral=new Float32Array((720+1)*(480+1));
+  let integral=new Float32Array((720+1)*(480+1));
   function prepare(canvas,controls) {
     const {width:w,height:h}=canvas,data=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+    // v1.2.0: the engine sizes its input up to 1600x1000, so grow the table; a fixed 720x480 one left wide canvases blank below ~40%.
+    if(integral.length<(w+1)*(h+1))integral=new Float32Array((w+1)*(h+1));
     const stride=w+1;integral.fill(0,0,stride);
     for(let y=0;y<h;y++){let sum=0;integral[(y+1)*stride]=0;for(let x=0;x<w;x++){
       const raw=data[(y*w+x)*4]/255;

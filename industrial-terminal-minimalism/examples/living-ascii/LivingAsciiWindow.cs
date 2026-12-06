@@ -51,5 +51,5 @@ public sealed class LivingAsciiWindow : Window
         for(int y=0;y<20;y++)for(int x=0;x<56;x++){var nx=(x-28d)/56;var ny=(y-10d)/20;var r=Math.Sqrt(nx*nx*1.7*1.7+ny*ny);var f=Math.Sin(r*27-phase)+Math.Sin(nx*16+ny*8+phase)*.5;grid[y*56+x]=ramp[Math.Clamp((int)Math.Round((f+1.5)/3*Math.Max(0,1-r*1.6)*8),0,9)];}
         var text=new StringBuilder(56*21);for(int y=0;y<20;y++){if(y>0)text.Append('\n');text.Append(grid,y*56,56);}Art.Text=text.ToString();
     }
-    private void ApplyTheme(){var paper=dark?Color.FromArgb(255,21,23,20):Color.FromArgb(255,233,230,223);var ink=dark?Color.FromArgb(255,220,214,197):Color.FromArgb(255,46,52,50);Surface.RequestedTheme=dark?ElementTheme.Dark:ElementTheme.Light;Surface.Background=new SolidColorBrush(paper);title.Foreground=Art.Foreground=caption.Foreground=new SolidColorBrush(ink);}
+    private void ApplyTheme(){var paper=dark?Color.FromArgb(255,35,37,39):Color.FromArgb(255,236,237,237);var ink=dark?Color.FromArgb(255,212,214,216):Color.FromArgb(255,49,52,55);Surface.RequestedTheme=dark?ElementTheme.Dark:ElementTheme.Light;Surface.Background=new SolidColorBrush(paper);title.Foreground=Art.Foreground=caption.Foreground=new SolidColorBrush(ink);}
 }

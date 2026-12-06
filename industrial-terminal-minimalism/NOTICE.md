@@ -8,7 +8,7 @@ Skill code and documentation are released under the [MIT License](LICENSE), Copy
 
 The code, character compositions, four curated PNG posters and [audio study](examples/living-ascii/curated/audio-study.wav) under `examples/living-ascii/` are dedicated to the public domain under [CC0 1.0 Universal](examples/living-ascii/LICENSE.txt). This includes the procedural satellite, fictional signal map and integration helpers. The audio study is an original procedural composition by bbbAt0n. Code under `examples/primitives/` uses the MIT License.
 
-The visual language draws on warm paper system menus, industrial terminals, cassette futurism and technical posters; no third-party artwork, screenshots or assets are included.
+The visual language draws on paper system menus, industrial terminals, cassette futurism and technical posters; no third-party artwork, screenshots or assets are included.
 
 ## Fonts and platform dependencies
 

@@ -44,7 +44,7 @@ class LivingAscii:
         self.art.configure(text='\n'.join(''.join(self.grid[y*56:(y+1)*56]) for y in range(20)))
     def toggle_theme(self):self.dark=not self.dark;self.apply_theme()
     def apply_theme(self):
-        paper,ink,surface=('#151714','#DCD6C5','#242722') if self.dark else ('#E9E6DF','#2E3432','#D4D0C6')
+        paper,ink,surface=('#232527','#D4D6D8','#2C2F31') if self.dark else ('#ECEDED','#313437','#F4F5F5')
         self.root.configure(bg=paper);self.controls.configure(bg=paper)
         for w in [self.title,self.caption,self.pause,self.reduce,self.theme]:w.configure(bg=paper,fg=ink)
         for w in [self.pause,self.reduce]:w.configure(selectcolor=surface,activebackground=paper,activeforeground=ink)

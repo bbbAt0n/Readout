@@ -1,6 +1,6 @@
 # Identity tokens
 
-The light/dark palettes and font stacks are default examples only; project/brand colours and fonts take precedence through [palette derivation](../references/palette.md) and [typography](../references/typography.md).
+`light.json` and `dark.json` hold the core **Paper / Ink** pair: cool paper with graphite ink, and its exact inverse. Project/brand colours take precedence; other palettes come from the generator. See [palette](../references/palette.md) and [typography](../references/typography.md).
 
 `light.json` and `dark.json` share primitive/semantic/component keys. `foundation.json` defines spacing, geometry, and typography-role defaults; `motion.json` defines reusable timing resources. The format is a small local schema with `$type`/`$value` leaves, not a claim of full DTCG interchange support.
 
@@ -12,7 +12,7 @@ Aliases reference a complete token path in the merged theme, such as `{primitive
 - Semantic roles: `semantic.color.canvas` becomes `--itm-color-canvas`; `semantic.font.navigation` becomes `--itm-font-navigation`.
 - Optional component aliases: `component.button.bg` becomes `--itm-c-button-bg`. These do not require a particular component architecture.
 
-Generate [generated.css](generated.css) with `python scripts/tokens.py build`. The CSS alone defaults to light with explicit `data-theme="light|dark"` support; it does not implement system preference detection or persistence. Resolve [user/project/system theme precedence](../STYLE.md#palette-and-surface-relationships) in the app's single theme controller, then set `data-theme` and the corresponding native-control `color-scheme`. `check` detects generated-file drift; `validate` checks aliases, units, theme parity, declared contrast pairs, motion contracts, and local Markdown links. Run from the bundle root. These checks cannot evaluate composition, typography cohesion, or rendered motion quality.
+Generate [generated.css](generated.css) with `python scripts/tokens.py build`. The CSS alone defaults to light with explicit `data-theme="light|dark"` support; it does not implement system preference detection or persistence. Resolve [user/project/system theme precedence](../STYLE.md#palette-and-themes) in the app's single theme controller, then set `data-theme` and the corresponding native-control `color-scheme`. `check` detects generated-file drift; `validate` checks aliases, units, theme parity, declared contrast pairs, motion contracts, and local Markdown links. Run from the bundle root. These checks cannot evaluate composition, typography cohesion, or rendered motion quality.
 
 ## Typography and context
 
@@ -30,8 +30,20 @@ For native projects resolve aliases into their existing resource system and conv
 
 Motion duration/steps describe an optional short sequence. `ambientCycle` is an example periodic cycle, not a run-time cap; `reactiveFps` is a sampling default. Lifecycle and controls determine eligibility, with no universal repeat ceiling.
 
-## Validate a project palette
+## Generate or validate a palette
 
-Run `python scripts/tokens.py validate-palette tokens/examples/palette-research.json` from this bundle, or supply your own JSON path. Format: `{"light": {"canvas": "#RRGGBB", ...}, "dark": {...}}`, with one or both themes. Each theme must contain exactly canvas, surface, text, muted, accentSeed, accentText, border, divider, focus, selected, onSelected, selectedHover, error and info as opaque six-digit hex. All declared pairs above are printed, with the tightest pair relative to its threshold; failures exit non-zero. Decorative accentSeed/divider still require inspection in context.
+Generate from a theme brief (from this bundle's root):
 
-The small [example palettes](examples/) are taste references with worked roles and measured results in [palette.md](../references/palette.md), not replacement defaults. Validate, render and inspect a derived palette before adoption. `check` and `validate` retain their shipped-token behavior and output.
+```sh
+python scripts/tokens.py generate brief.json --out palette.json --css my-product
+```
+
+The brief is `{"family": "paper" | "phosphor" | "poster", "hue": 0-360, ...}`; see [palette](../references/palette.md#generate-a-palette) for each family's fields. The command works in OKLCH, adjusts lightness until every declared pair passes, writes the palette JSON, and with `--css` prints `[data-palette="my-product"][data-theme=...]` blocks that override the `--itm-color-*` roles. It exits non-zero if a pair cannot pass.
+
+Validate a hand-mapped palette with `python scripts/tokens.py validate-palette palette.json`. Format: `{"light": {"canvas": "#RRGGBB", ...}, "dark": {...}}`, one or both themes, each with exactly canvas, surface, text, muted, accentSeed, accentText, border, divider, focus, selected, onSelected, selectedHover, error and info as opaque six-digit hex. Every declared pair is printed with the tightest one; failures exit non-zero. Decorative accentSeed and divider still need inspection in context.
+
+Unit tests: `python scripts/test_tokens.py`.
+
+## Radius and size
+
+`radius.panel` (0), `radius.control` (2px) and `radius.pill` (999px) implement the [geometry table](../STYLE.md#geometry-rules-and-grouping). Display sizes stop at `displayLarge` (4rem, 64px) to enforce the [scale limits](../STYLE.md#scale-and-the-focal-object).

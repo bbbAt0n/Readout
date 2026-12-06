@@ -1,43 +1,30 @@
 # Reference interpretation
 
-The transferable relationships are documented below; identity relationships are specified in STYLE.md; palette derivation belongs to [palette.md](palette.md), with shipped tokens as defaults only.
+Use this when the requester supplies aesthetic references, or to compare a result with the identity. [Reference anatomy](anatomy.md) describes the three families in detail; [STYLE.md](../STYLE.md) owns the rules; [palette.md](palette.md) owns colour.
 
-## Transfer relationships, not screen structure
+## Transfer relationships, not screens
 
-| Observed aesthetic relationship | Transferable design principle |
+| Observed relationship | Transferable principle |
 | --- | --- |
-| Warm pale canvas and dark ink | Neutral surface continuity and clear text contrast |
-| Strong title with quiet supporting information | Deliberate typographic and attention hierarchy |
-| Precise edges, rows, and quantities | Alignment discipline and clear comparison relationships |
-| Flat dark selected region | Bounded inversion with meaningful selection semantics |
-| Thin rules and limited ornamental containers | Functional separation and visual restraint |
-| Space around the primary subject | Negative space supports the actual content priority |
+| Cool pale ground and graphite ink | Calm monochrome surface; hierarchy without colour |
+| A medium-sized object with labels around it | The focal element is an annotated object, not a headline |
+| Precise rows, quantities and right-aligned values | Alignment discipline and easy comparison |
+| A solid dark selected row or tab | Selection as instant inversion |
+| Thin rules, few containers | Grouping by space, alignment and rules |
+| Small mono labels at edges and corners | Dense, quiet technical detail |
 
-Navigation, lists, a central object view, status columns and controller controls are task-specific arrangements. They are not reusable page requirements, breakpoint guidance, or evaluation targets for unrelated products.
+Navigation, item lists, a central object view, status columns and controller hints are arrangements from particular products. They are not page requirements for unrelated products.
 
-The technical font is an optional default example, not a mandatory face. The supplied palette is a default example; project/brand colours take precedence. Faint labels, clipped content and controller glyphs are not accessibility standards or assets to copy.
+## Families
 
-Cassette Terminal and retro-industrial systems contribute operational clarity, restrained technical identification and discrete feedback. Darker terminal associations can inform a project-derived material palette; they do not prescribe black/green hacker styling.
-
-## Product-aware reference families
-
-These are conceptual analysis families, not four packaged themes, a requirement to use every influence, or claims of exact reproduction. Select relationships that serve the discovered product and preserve its chosen identity and accessibility needs.
-
-| Family | Useful product interpretation | Tradeoff to consider |
+| Family | Use for | Watch out for |
 | --- | --- | --- |
-| Warm Paper Menu | Warm beige continuity, inverted selected row/tab, a large central object with air, quiet status column, hairlines and footer actions for sustained inspection | Transfer the hierarchy, not the inventory layout; urgent changes must remain visible |
-| Cassette Terminal | Instrument labels, operational grouping, explicit feedback and deliberate stepped motion for control tasks | Technical character must not turn ordinary language into fake commands |
-| Signal Board | Color as signal (acid lime/orange against graphite/mint), heavy grotesk with tiny mono labels, giant unit numbers, spec cards and telemetry bars for real priorities | Abstract scale and signal roles through project tokens; avoid competing accents or cyberpunk neon |
-| Research Poster | Mint field, huge black heading, thin guides and mono captions, generous air, dense stats row and one orange accent for explanation and investigation | Preserve the scale/density contrast without burying frequent controls or comparable data |
+| Paper system UI | Most products: tools, settings, inventories, readers, dashboards | Transfer the hierarchy, not an inventory layout; urgent changes must still stand out |
+| Phosphor operational | Monitoring, tactical, telemetry, logs, network and fleet views | One hue only; glow on art and live marks, never on text; no plain black-with-green-text |
+| Editorial poster | Marketing and editorial pages | Never for working app UI; still obeys the scale and anti-slop rules except where the poster family explicitly allows larger type |
 
-These illustrative quality references supply principles, never assets to copy or bundle; these colour relationships are valid palette directions when justified by the product. Derive semantic roles and validate them through [palette.md](palette.md); do not copy a proprietary UI. Follow actual product goals, not a mechanical family-to-A/B/C assignment. Apply the [distinctness, boldness and preview contract](../reasoning/composition.md#three-creative-directions) across all three options. Keep established semantic tokens unless a product-specific need warrants a change. Inspect supplied references before claiming details; never copy a recognizable proprietary UI.
-
-## Character transformation reference
-
-Character-based form and transformation can operate at a meaningful scale. Select coherent silhouettes and purposeful transitions without copying external page structure or assets. License and font credits are recorded in [NOTICE.md](../NOTICE.md).
+Inspect supplied references before claiming details about them. Never copy a recognisable proprietary UI, its icons or its assets. Choose relationships that serve the product, not a mechanical family-per-direction assignment.
 
 ## Aesthetic review
 
-Assess whether material-like palette character, hierarchy, alignment, restrained selection, typography roles, meaningful ASCII, and purposeful motion form a coherent identity in the product's own composition. Use [the rubric](../validation/rubric.md). Do not compare a landing page's region count or a mobile task's navigation sequence against an inventory screen. Reference fidelity concerns visual relationships and character, alongside established project restrictions.
-
-The visual language draws on warm paper system menus, industrial terminals, cassette futurism and technical posters; no third-party artwork, screenshots or assets are included. See [notices](../NOTICE.md).
+Ask whether the palette character, annotated focal object, hierarchy, alignment, instant inversion, type roles, purposeful ASCII and motion form one identity in the product's own composition. Use the [rubric](../validation/rubric.md) and [anti-slop check](../validation/anti-slop.md). No third-party artwork, screenshots or assets are included; see [notices](../NOTICE.md).
