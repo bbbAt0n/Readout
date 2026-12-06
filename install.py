@@ -9,7 +9,9 @@ from pathlib import Path
 import shutil
 import tempfile
 
-NAME = "industrial-terminal-minimalism"
+NAME = "readout"
+# The 1.x name. An install left under it loads as a second, outdated copy of this skill.
+LEGACY = "industrial-terminal-minimalism"
 ROOT = Path(__file__).resolve().parent
 PROJECT = {"codex": ".agents/skills", "claude": ".claude/skills",
            "grok": ".grok/skills", "antigravity": ".agents/skills",
@@ -60,7 +62,7 @@ def install(source, target, update=False):
         raise ValueError("Existing destination is not a skill directory")
     target.parent.mkdir(parents=True, exist_ok=True)
     backup = None
-    with tempfile.TemporaryDirectory(prefix=".itm-stage-", dir=target.parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix=".readout-stage-", dir=target.parent) as temporary:
         stage = Path(temporary) / NAME
         shutil.copytree(source, stage)
         verify(stage)
@@ -92,6 +94,10 @@ def main():
         source = ROOT / NAME
         manifest = verify(source)
         target = destination(args.agent, args.scope, args.project.resolve(), Path.home())
+        legacy = target.parent / LEGACY
+        if legacy.is_dir():
+            print(f"Note: an Industrial Terminal Minimalism (1.x) install is at {legacy}. Readout replaces it; "
+                  "delete that folder yourself so the agent does not load both.")
         if args.dry_run:
             print(f"Verified {NAME} v{manifest['version']}; destination: {target}")
             return 0

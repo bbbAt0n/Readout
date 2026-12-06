@@ -1,0 +1,182 @@
+{
+  "version": "2.0.0",
+  "mode": "light",
+  "primitive": {
+    "color": {
+      "paper": {
+        "$type": "color",
+        "$value": "#ECEDED"
+      },
+      "sheet": {
+        "$type": "color",
+        "$value": "#F4F5F5"
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#313437"
+      },
+      "secondaryInk": {
+        "$type": "color",
+        "$value": "#66696C"
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "#828588"
+      },
+      "rule": {
+        "$type": "color",
+        "$value": "#CDD0D2"
+      },
+      "selection": {
+        "$type": "color",
+        "$value": "#313437"
+      },
+      "selectionInk": {
+        "$type": "color",
+        "$value": "#F4F5F5"
+      },
+      "selectionHover": {
+        "$type": "color",
+        "$value": "#404346"
+      },
+      "red": {
+        "$type": "color",
+        "$value": "#9A3B35"
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "#3D5866"
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{primitive.color.paper}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{primitive.color.sheet}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{primitive.color.ink}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{primitive.color.secondaryInk}"
+      },
+      "accentSeed": {
+        "$type": "color",
+        "$value": "{primitive.color.ink}"
+      },
+      "accentText": {
+        "$type": "color",
+        "$value": "{primitive.color.ink}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{primitive.color.edge}"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{primitive.color.rule}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{primitive.color.selection}"
+      },
+      "onSelected": {
+        "$type": "color",
+        "$value": "{primitive.color.selectionInk}"
+      },
+      "selectedHover": {
+        "$type": "color",
+        "$value": "{primitive.color.selectionHover}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{primitive.color.red}"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{primitive.color.blue}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{primitive.color.ink}"
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.selected}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.onSelected}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{semantic.color.selectedHover}"
+      }
+    },
+    "secondaryButton": {
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.canvas}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{semantic.color.surface}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{semantic.color.border}"
+      }
+    },
+    "field": {
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.canvas}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{semantic.color.border}"
+      },
+      "invalid": {
+        "$type": "color",
+        "$value": "{semantic.color.error}"
+      }
+    },
+    "row": {
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.canvas}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{semantic.color.surface}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{semantic.color.selected}"
+      },
+      "selectedText": {
+        "$type": "color",
+        "$value": "{semantic.color.onSelected}"
+      }
+    }
+  }
+}

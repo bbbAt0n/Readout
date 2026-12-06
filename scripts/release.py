@@ -18,7 +18,7 @@ import zipfile
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "industrial-terminal-minimalism"
+NAME = "readout"
 SKILL = ROOT / NAME
 ROOT_FILES = (".gitattributes", ".gitignore", "LICENSE", "README.md", "README.ru.md", "install.py", "scripts/release.py")
 BLOCKED = {".git", "__pycache__", "node_modules", "Field-Test", "research", "evidence", "legacy-style-lab", "validation", "releases", "Ref", "downloads"}
@@ -26,7 +26,7 @@ SUFFIXES = {".md", ".json", ".css", ".png", ".wav", ".html", ".mjs", ".py", ".cs
 
 
 def installer():
-    spec = importlib.util.spec_from_file_location("itm_install", ROOT / "install.py")
+    spec = importlib.util.spec_from_file_location("readout_install", ROOT / "install.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -86,7 +86,7 @@ def check():
     links(SKILL, names)
     links(ROOT, [*ROOT_FILES, *(NAME + "/" + name for name in names)])
     checks = ["manifest integrity", "standalone licenses", "repository and installed-relative resource closure"]
-    with tempfile.TemporaryDirectory(prefix="itm-release-check-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="readout-release-check-") as temporary:
         temporary = Path(temporary)
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
 
@@ -130,7 +130,7 @@ def check():
         marker.write_text("rollback content", encoding="utf-8")
         rename = Path.rename
         def fail_stage(path, destination):
-            if path.parent.name.startswith(".itm-stage-"):
+            if path.parent.name.startswith(".readout-stage-"):
                 raise OSError("simulated final move failure")
             return rename(path, destination)
         with patch.object(Path, "rename", fail_stage):
@@ -224,7 +224,7 @@ def build(output):
             z.writestr(info, (ROOT / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     checksum.write_text(f"{digest}  {archive.name}\n", encoding="ascii", newline="\n")
-    with tempfile.TemporaryDirectory(prefix="itm-zip-check-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="readout-zip-check-") as temporary:
         with zipfile.ZipFile(archive) as z:
             assert z.testzip() is None
             z.extractall(temporary)

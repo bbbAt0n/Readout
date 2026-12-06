@@ -1,25 +1,28 @@
-# Industrial Terminal Minimalism
+# Readout
 
 [English](README.md) | [Русский](README.ru.md)
 
-Навык для ИИ-агентов, который помогает проектировать и создавать спокойные, чёткие интерфейсы в духе промышленных терминалов: тёплые оттенки, строгая типографика, один сигнальный цвет и живая ASCII-графика. Он подстраивается под ваш проект, а не навязывает готовый шаблон.
+Навык для ИИ-агентов, который помогает проектировать и создавать интерфейсы, похожие на приборы: в центре — собственный объект продукта (устройство, место, карта или данные), нарисованный живой ASCII-графикой, а вокруг — небольшие точные показания. Это способ проектировать, а не набор шаблонов: палитра, режим отрисовки и компоновка подбираются под каждый продукт.
+
+Раньше назывался **Industrial Terminal Minimalism** (1.x). См. [Переход с 1.x](#переход-с-1x).
 
 ## Что внутри
 
-- **Одна спокойная базовая палитра и генератор.** Холодная бумага и графитовые чернила, плюс точная инверсия для тёмной темы. Если проекту нужно другое, `tokens.py generate` строит палитру семейства paper, phosphor (одноцветный тёмный экран) или poster в OKLCH и сам проверяет контраст. Подробнее — в [руководстве по цвету](industrial-terminal-minimalism/references/palette.md).
+- **Палитра под продукт.** Один оттенок на страницу, в одном из трёх семейств: холодная бумага и графитовые чернила для спокойных инструментов и документов, одноцветный экран phosphor (зелёный, янтарный, циан, лайм) для того, за чем следят во время работы, яркий фон poster для страниц запуска. `tokens.py generate` строит палитру в OKLCH и проверяет контраст. Подробнее — в [руководстве по цвету](readout/references/palette.md).
+- **Живой главный объект.** Движок Living ASCII рисует объект продукта — часто в 3D из простых примитивов — и двигает его по данным или состоянию. Графики и показания двигаются на тех же часах. Из пяти режимов (Halftone, Grey Tiles, Braille, Amber Glow, Old Monitor) выбирается тот, что подходит форме объекта. См. [руководство по ASCII](readout/references/ascii-motion.md).
+- **Разобранные примеры и наборы:** лендинг, настольное приложение и дашборд, на которых видно, как всё соединено; 3D-набор; QA-лист для движка; `measure.mjs` для замеров макета.
+- **Проверка anti-slop**, которую проходит каждый экран: без гигантского заголовка, рамок вокруг всего и стартап-шаблона, без палитры или режима «по привычке», с настоящими пустыми, загрузочными и ошибочными состояниями.
 - **Свободный выбор шрифтов:** по читаемости, назначению, поддержке языков, лицензии и запасным вариантам. Обязательного шрифта нет.
 - **Проверка макетов на ширине 390, 768, 1440, 1920 и 2560 px**, с отдельными правилами для широких экранов и разрешений 2K+.
-- **Living ASCII с пятью режимами:** Halftone и Grey Tiles для любых источников; Braille, Amber Glow и Old Monitor для карт, контуров, крупных надписей, плоской графики и простых 3D-форм. В Old Monitor есть пресеты свечения green/warm/cool и возможность задать любой цвет. [Подключение движка за три шага](industrial-terminal-minimalism/examples/living-ascii/README.md#integrate-the-engine-in-3-steps).
 - **Четыре режима работы:** Quick Edit, Visual Restyle, Full Redesign (три направления на ваш выбор) и ASCII Artwork.
-- **Токены для светлой и тёмной темы**, рекомендации по доступности и визуальной проверке, примеры реализации.
 
 ## Установка
 
-Нужен **Python 3.10+**, только стандартная библиотека. Скачайте и распакуйте ZIP из [Releases](https://github.com/bbbAt0n/industrial-terminal-minimalism/releases) или клонируйте репозиторий:
+Нужен **Python 3.10+**, только стандартная библиотека. Скачайте и распакуйте ZIP из [Releases](https://github.com/bbbAt0n/readout/releases) или клонируйте репозиторий:
 
 ```sh
-git clone https://github.com/bbbAt0n/industrial-terminal-minimalism.git
-cd industrial-terminal-minimalism
+git clone https://github.com/bbbAt0n/readout.git
+cd readout
 ```
 
 Для личной установки выполните `python install.py --agent <client>` из распакованной или клонированной папки. Для одного продукта рекомендуем установку в проект:
@@ -30,13 +33,13 @@ python install.py --agent codex --scope project --project "/path/to/project"
 
 | Клиент | Личная установка | Вызов |
 | --- | --- | --- |
-| Codex | `python install.py --agent codex` | `$industrial-terminal-minimalism` |
-| Claude Code | `python install.py --agent claude` | `/industrial-terminal-minimalism` |
-| Grok Build | `python install.py --agent grok` | `/industrial-terminal-minimalism` |
-| Antigravity App/IDE | `python install.py --agent antigravity` | `/industrial-terminal-minimalism` |
-| Antigravity CLI | `python install.py --agent antigravity-cli` | `/industrial-terminal-minimalism` |
+| Codex | `python install.py --agent codex` | `$readout` |
+| Claude Code | `python install.py --agent claude` | `/readout` |
+| Grok Build | `python install.py --agent grok` | `/readout` |
+| Antigravity App/IDE | `python install.py --agent antigravity` | `/readout` |
+| Antigravity CLI | `python install.py --agent antigravity-cli` | `/readout` |
 
-Пути отсчитываются от домашней папки при личной установке или от корня проекта. К каждому пути добавьте `/industrial-terminal-minimalism`:
+Пути отсчитываются от домашней папки при личной установке или от корня проекта. К каждому пути добавьте `/readout`:
 
 | Клиент | Личная установка | В проект |
 | --- | --- | --- |
@@ -48,24 +51,36 @@ python install.py --agent codex --scope project --project "/path/to/project"
 
 Codex и Antigravity используют одну папку в проекте — для них достаточно одной копии. В IDE Antigravity навык также можно явно указать по имени в панели агента.
 
-Добавьте `--dry-run`, чтобы посмотреть путь установки без изменений, или `--update`, чтобы обновить навык с резервной копией. При обновлении сохраните параметры области установки и пути проекта. Для ручной установки скопируйте всю [папку навыка](industrial-terminal-minimalism/) в выбранное место, сохранив вложенные файлы. В Windows вместо `python` можно использовать `py -3`, в macOS/Linux — `python3`.
+Добавьте `--dry-run`, чтобы посмотреть путь установки без изменений, или `--update`, чтобы обновить навык с резервной копией. При обновлении сохраните параметры области установки и пути проекта. Для ручной установки скопируйте всю [папку навыка](readout/) в выбранное место, сохранив вложенные файлы. В Windows вместо `python` можно использовать `py -3`, в macOS/Linux — `python3`.
 
 Начните новую сессию и явно вызовите навык: агенты не всегда выбирают его автоматически.
 
 ## Быстрый старт
 
 ```text
-$industrial-terminal-minimalism Переработай дашборд в src/ для нашего продукта телеметрии. Подбери палитру на основе цветов бренда и добавь живую ASCII-карту в первый экран.
+$readout Переработай дашборд в src/ для нашего продукта телеметрии. Подбери палитру на основе цветов бренда и сделай живую карту датчиков главным объектом.
 ```
+
+Страницы с ASCII-движком загружают ES-модули, поэтому открывайте их через `http://` (например, `python -m http.server`), а не как файл.
+
+## Переход с 1.x
+
+Readout 2.0 — это переименованный Industrial Terminal Minimalism, и он несовместим с проектами 1.x в трёх местах:
+
+- **Новое имя навыка.** Он ставится в папку `readout` и вызывается как `/readout` (или `$readout`). После установки удалите старую папку `industrial-terminal-minimalism`, иначе агент загрузит обе. Установщик подскажет, если найдёт её.
+- **Новый префикс CSS.** Переменные токенов теперь `--readout-…` вместо `--itm-…`. В существующем проекте замените префикс или пересоберите токены.
+- **Новые палитры.** Тёплой палитры по умолчанию и трёх примеров из 1.1 больше нет; палитра теперь генерируется под продукт.
+
+Полный список — в [журнале изменений](readout/CHANGELOG.md).
 
 ## Проверки (для участников проекта, по желанию)
 
 ```sh
 python -X utf8 scripts/release.py check
-python -X utf8 industrial-terminal-minimalism/scripts/tokens.py check
-python -X utf8 industrial-terminal-minimalism/scripts/tokens.py validate
+python -X utf8 readout/scripts/tokens.py check
+python -X utf8 readout/scripts/tokens.py validate
 ```
 
 ## Лицензия
 
-Распространяется по [лицензии MIT](LICENSE). Примеры Living ASCII, постеры и аудиоэтюд переданы в общественное достояние по [CC0 1.0](industrial-terminal-minimalism/examples/living-ascii/LICENSE.txt). Всё, что вы создаёте с помощью навыка, принадлежит вам. Благодарности авторам шрифтов — в [NOTICE.md](industrial-terminal-minimalism/NOTICE.md).
+Распространяется по [лицензии MIT](LICENSE). Примеры Living ASCII, постеры и аудиоэтюд переданы в общественное достояние по [CC0 1.0](readout/examples/living-ascii/LICENSE.txt). Всё, что вы создаёте с помощью навыка, принадлежит вам. Благодарности авторам шрифтов — в [NOTICE.md](readout/NOTICE.md).
